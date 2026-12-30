@@ -1,4 +1,12 @@
-# MinMin Aff · Duyệt giao diện 0.3
+# MinMin Aff · Windows 0.8.1
+
+**Bản đang dùng trên Windows** mở bằng `MinMin Affiliate.cmd`. [Bản cập nhật tìm hàng và sổ hoa hồng](ung-dung/KET-NOI.md) bổ sung cho ứng dụng Windows 0.8 đã cài. Mã cập nhật nằm trong [ung-dung](ung-dung). Bộ cài nền, video, danh mục kinh doanh, báo cáo cá nhân và khóa API được giữ tại máy.
+
+- **Tìm sản phẩm** lọc kho, nhập CSV, lưu lựa chọn và chuyển tới bàn duyệt theo mã hàng.
+- **Hoa hồng** đối chiếu theo sàn, tài khoản, mã bài và trạng thái thanh toán. Đọc API theo yêu cầu hoặc tự đọc đơn khi bật cho từng tài khoản.
+- **Kiểm thử** dùng `python -B test_commerce.py` trong ung-dung. Kết nối Shopee và TikTok Shop mới kiểm thử bằng phản hồi mô phỏng. Cần quyền Affiliate và đối chiếu báo cáo thật cho từng tài khoản.
+
+## Duyệt giao diện 0.3 · Bản lưu
 
 Một ứng dụng Windows dự kiến có hai khu vực **AutoVid** và **King Muse**, dùng chung thư viện, tài khoản, lịch đăng và báo cáo. Tên khu vực bám theo ảnh và hướng dẫn gốc.
 
