@@ -13,7 +13,7 @@ main{margin-left:224px}header{position:sticky;top:0;background:var(--bar);color:
 aside{scrollbar-width:thin;scrollbar-color:#6493c7 transparent}.nav{padding:9px 12px}.group{margin:15px 12px 6px}.paired{display:grid;grid-template-columns:31% 1fr;gap:16px;align-items:start}.hero{height:clamp(255px,40vh,490px);overflow:hidden;border-radius:8px;background:var(--bg)}.hero img{object-fit:contain}.candidate{display:flex;gap:13px;align-items:center;border:1px solid var(--line);padding:13px;border-radius:9px}.candidate.sel{background:var(--mint);border-color:var(--green)}.candidate .thumb{width:64px;height:83px}.candidate p{margin:5px 0}.inset{background:var(--bg);padding:15px;border-radius:8px}.inset p{margin:8px 0;color:var(--muted)}a{color:var(--blue)}.cols>*{min-width:0}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.stack button{max-width:100%;overflow:hidden}.table td{overflow-wrap:anywhere}.table table{min-width:630px}.table .ghost{white-space:normal;text-align:left;color:var(--blue);padding:3px;min-width:108px}.table td>a{white-space:nowrap}.field>*{max-width:100%}.track{overflow:auto}.scene .line{gap:3px}.scene button{padding:7px}.grow{overflow-wrap:anywhere}.profile{margin-top:15px}input,select{max-width:100%}.stack{grid-template-columns:minmax(0,1fr)}.track button{min-width:max-content;padding:8px 6px}.row{min-width:0}.stack .row button{flex-shrink:0}.box{min-width:0}body:not(.dark) aside{background:linear-gradient(165deg,#087ee5,#085cc7);color:white}body:not(.dark) .group,body:not(.dark) .profile small{color:#d2e9ff}body:not(.dark) .nav.active{background:white;color:#0867c9}body:not(.dark) .switch{background:#0057b0}body:not(.dark) .switch .active{background:#fff;color:#085bb7}body:not(.dark) header{background:#087ee5}.dark aside{background:linear-gradient(165deg,#113e5d,#0c233c)}.dark .nav.active{background:#1b4968;color:#7cd3ff}
 @media(max-width:980px){.paired,.cols{grid-template-columns:minmax(0,1fr)}.candidate{flex-wrap:wrap}.candidate .grow{min-width:130px}}@media(max-width:700px){.nav{flex:none}.row.wrap{max-width:100%}.box{padding:12px}.candidate .grow{flex-basis:100%}footer{gap:6px}.scene button{padding:6px}.scene{gap:5px}.scene small{font-size:11px}.stack .row{flex-wrap:wrap}.stack .row .grow{flex-basis:110px}section{padding-bottom:190px}}
 </style>
-<aside><div class="brand"><div class="logo"><svg viewBox="0 0 30 30"><path d="M4 23V7l11 11L26 7v16" stroke="white" stroke-width="4" fill="none" stroke-linejoin="round"/></svg></div><div>MinMin <em>Aff</em></div></div><div id="switcher" class="switch"></div><nav id="nav"></nav><div class="profile row"><div class="avatar">MM</div><div><b>MinMin Studio</b><br><small>Windows · UI 0.2</small></div></div></aside>
+<aside><div class="brand"><div class="logo"><svg viewBox="0 0 30 30"><path d="M4 23V7l11 11L26 7v16" stroke="white" stroke-width="4" fill="none" stroke-linejoin="round"/></svg></div><div>MinMin <em>Aff</em></div></div><div id="switcher" class="switch"></div><nav id="nav"></nav><div class="profile row"><div class="avatar">MM</div><div><b>MinMin Studio</b><br><small>Windows · UI 0.3</small></div></div></aside>
 <main><header id="top"></header><section id="view"></section></main><footer id="foot"></footer><dialog id="modal"></dialog>
 
 <script>
@@ -33,7 +33,7 @@ const $=id=>document.getElementById(id), paths=[
 function icon(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[i]+'"/></svg>'}
 const btn=(s,a,c='',i)=>'<button class="'+c+'" onclick="'+a+'">'+(i==null?'':icon(i))+s+'</button>', esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'), options=(list,sel)=>list.map(x=>'<option '+(x===sel?'selected':'')+'>'+esc(x)+'</option>').join(''),field=(label,content)=>'<label class="field"><span>'+label+'</span>'+content+'</label>',pick=(label,list,action='',v)=>field(label,'<select onchange="'+action+'">'+options(list,v)+'</select>'),check=(label,v=true)=>'<label class="row"><input type="checkbox" '+(v?'checked':'')+'>'+label+'</label>';
 const titles=['Bộ hoa đỏ đón Tết','Đầm xanh cổ nơ','Bộ lụa vàng nhạt','Bộ dài tay màu xám','Set kem dạo phố','Bộ xanh ngọc','Bộ hoa tím nhạt','Đầm trắng chấm bi','Váy hoa mùa hè','Set đen thanh lịch','Bộ xanh cổ vịt','Đầm đen xòe'],channels=['Tết an nhiên','Mặc đẹp mỗi ngày','Góc thời trang'],sources=['TikTok','Facebook','YouTube'],dur=[20,32,28,17,35,22,18,30,25,29,16,38],done=new Set([2,4,5,8,11]),chosen=new Set([0,1]),accounts=['Muse 01','Muse 02','Google Flow 01'],pics=window.photos||[],names=['Quét & tải video','Thư viện video','Render hàng loạt','Quản lý đăng bài','Số liệu & phân tích','Hoa hồng Shopee','Cổng trình duyệt','Video to Video','Nhân vật','Tự động hóa','Tài khoản AI','Motion Control','Cắt video & TTS','Theo dõi kênh','Kết quả','Ghép sản phẩm','Trợ lý AI','Cài đặt chung','Link thành video','Đối chiếu gốc'];
-let king=false,dark=false,page=1,filter=0,query='',src='',account=accounts[0],step=2,project=0,selectedChannels=new Set([0]),drafts=[],jobs=[],focusScene=0,voice='Nữ miền Bắc',mode=0;
+let king=false,dark=false,page=location.hash==='#chien-dich'?9:1,filter=0,query='',src='',account=accounts[0],step=2,project=0,selectedChannels=new Set([0]),drafts=[],jobs=[],focusScene=0,voice='Nữ miền Bắc',mode=0;
 function photo(i,cls='photo',pos=0){return '<img class="'+cls+'" alt="'+esc(titles[i])+'" style="object-position:50% '+[23,45,70][pos]+'%" src="'+(pics[i]||fallback(i))+'">'}
 function fallback(i){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260"><rect width="220" height="260" fill="hsl('+i*47+',40%,87%)"/><path fill="hsl('+i*47+',52%,42%)" d="M85 42q25 38 50 0l45 24-20 42-17-10-5 25 42 94q-66 21-140 0l42-94-5-25-17 10-20-42z"/><path stroke="white" stroke-width="6" d="M82 123h56"/></svg>')}
 function go(p){if(p!==3&&!(p===15&&returnPage===3))planStep=-1;if(page===15&&p!==15)returnPage=0;page=p;draw();scrollTo(0,0)}
@@ -46,14 +46,14 @@ function draw(){
  $('switcher').innerHTML=['AutoVid','King Muse'].map((v,i)=>btn(v,'change('+i+')',king==i?'active':'')).join('');
  const groups=king?{'SẢN XUẤT':[0,7,11,8,1,15,18],'PHÂN PHỐI':[3,5],'HỆ THỐNG':[6,10,17,19]}:{'NGUỒN VIDEO':[0,13,1,15],'XỬ LÝ':[2,12,9,16],'PHÂN PHỐI':[3,4,5],'HỆ THỐNG':[6,10,17,19]};
  $('nav').innerHTML=Object.entries(groups).map(([g,l])=>'<div class="group">'+g+'</div>'+l.map(i=>btn(names[i],'go('+i+')','nav '+(page===i?'active':''),[0,1,2,3,4,5,6,7,8,9,10,15,7,4,2,5,9,10,7,1][i])).join('')).join('');
- $('top').innerHTML=(king?[['Thư viện',1],['Nhân vật',8],['Cảnh & lời',7],['Lịch đăng',3]]:[['Quét',0],['Thư viện · '+titles.length,1],['Render',2],['Đã xuất · '+done.size,14],['Đăng',3]]).map(([v,i])=>btn(v,i===14?'filter=2;go(1)':'filter=0;go('+i+')',page===i&&!(i===1&&filter===2)||i===14&&filter===2&&page===1?'current':'')).join('<span>›</span>')+'<div class="grow"></div><div class="demo">Mô phỏng · 0.2</div>'+btn(account,'go(10)','wide',10)+btn(dark?'☀':'','dark=!dark;draw()','',dark?null:13).replace('<button','<button aria-label="Đổi sáng tối"');
+ $('top').innerHTML=(king?[['Thư viện',1],['Nhân vật',8],['Cảnh & lời',7],['Lịch đăng',3]]:[['Quét',0],['Thư viện · '+titles.length,1],['Render',2],['Đã xuất · '+done.size,14],['Đăng',3]]).map(([v,i])=>btn(v,i===14?'filter=2;go(1)':'filter=0;go('+i+')',page===i&&!(i===1&&filter===2)||i===14&&filter===2&&page===1?'current':'')).join('<span>›</span>')+'<div class="grow"></div><div class="demo">Mô phỏng · 0.3</div>'+btn(account,'go(10)','wide',10)+btn(dark?'☀':'','dark=!dark;draw()','',dark?null:13).replace('<button','<button aria-label="Đổi sáng tối"');
  $('foot').style.display='none';
  [scan,library,render,publish,stats,stats,extension,studio,characters,auto,providers,motion,cut,watchList,library,matchShop,assistantUI,settings,productUI,evidence][page]();
 }
 function footer(html){$('foot').style.display='flex';$('foot').innerHTML=html}
 function heading(sub,actions=''){$('view').innerHTML='<div class="line"><div><h1>'+names[page]+'</h1><div class="sub">'+sub+'</div></div><div class="row wrap">'+actions+'</div></div>'}
 function library(){
- heading('Chọn video nguồn để dựng hàng loạt hoặc chỉnh từng cảnh.',btn('Ghép sản phẩm','returnPage=1;setLink([...chosen][0]??0)','',5)+btn('Chọn ảnh minh họa','choosePics()', '',11)+btn('Quét video','go(0)','primary',0));
+ heading('Chọn video nguồn để dựng hàng loạt hoặc chỉnh từng cảnh.',btn('Ra lệnh chiến dịch','go(9)','',9)+btn('Ghép sản phẩm','returnPage=1;setLink([...chosen][0]??0)','',5)+btn('Chọn ảnh minh họa','choosePics()', '',11)+btn('Quét video','go(0)','primary',0));
  $('view').innerHTML+='<div class="filters">'+['Tất cả · '+titles.length,'Chưa render · '+(titles.length-done.size),'Đã xuất · '+done.size].map((x,i)=>btn(x,'filter='+i+';draw()',filter===i?'on':'')).join('')+'<div class="search">'+icon(0)+'<input aria-label="Tìm video" placeholder="Tìm video, tên kênh…" value="'+esc(query)+'" oninput="query=this.value;tiles()"></div><select aria-label="Nguồn" onchange="src=this.selectedIndex?this.value:\'\';tiles()">'+options(['Tất cả nền tảng',...sources],src)+'</select></div><div class="line" style="margin-bottom:13px"><label class="row"><input type="checkbox" id="all" onchange="selectAll(this.checked)"><span id="total"></span></label><small>Thời trang nữ　 /　 Video dọc 9:16</small></div><div class="grid" id="tiles"></div>';tiles()
 }
 function visible(){return titles.map((x,i)=>i).filter(i=>(!filter||done.has(i)===(filter===2))&&(!src||sources[i%3]===src)&&(titles[i]+' '+channels[i%3]).toLowerCase().includes(query.toLowerCase()))}
@@ -86,7 +86,126 @@ function newAccount(){pop('Thêm tài khoản mẫu',pick('Dịch vụ',['Muse',
 function addAccount(){let v=$('modal').querySelector('select').value;accounts.push(v+' 0'+(accounts.filter(x=>x.startsWith(v)).length+1));closePop();draw()}
 const ref={};
 function form(sub,html){heading(sub);$('view').innerHTML+='<div class="box stack space">'+html+btn('Xem phạm vi thử','notice(\'Chỉ xem bố cục. Không chạy tác vụ, gửi dữ liệu hay đăng bài.\')','primary')+'</div>'}
-function auto(){form('Kịch bản tự động mẫu',pick('Kênh nguồn',channels)+check('Lọc video đã xử lý')+check('Render theo mẫu')+check('Chờ duyệt trước khi đăng'))}
+const campaignExamples=[
+ '50 Fanpage, mỗi Page 5 Reels mỗi ngày trong 10 ngày. Mỗi video một nội dung riêng, gắn giỏ Shopee và bình luận kèm link.',
+ '50 Fanpage, mỗi Page 5 Reels mỗi ngày trong 10 ngày. Chỉ cần link Shopee trong bình luận.',
+ '50 tài khoản Facebook, mỗi tài khoản 5 post mỗi ngày trong 10 ngày.'
+]
+const campaign={raw:campaignExamples[0],start:'2027-01-01',scenario:0,plan:null,day:0,dest:0,dirty:false}
+const vn=n=>n.toLocaleString('vi-VN'), dayLabel=iso=>iso.split('-').reverse().join('/')
+function brief(raw){
+ const str=raw.normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim().replace(/mỗi (?:1|một) /g,'mỗi ').replace(/(tài khoản|page|ngày,|nick) (?:một|1) ngày/g,'$1 mỗi ngày').replace(/(?:một|1) ngày (?:đăng|tạo)/g,'mỗi ngày đăng')
+ const integer=re=>Number(str.match(re)?.[1])
+ const pages=integer(/(\d+)\s*(?:fan\s*page|page|trang facebook|tài khoản|nick|hồ sơ|trang cá nhân)/u)
+ const qty=integer(/(\d+)\s*(?:bài|reels?|video|post)/u)
+ const span=integer(/(\d+)\s*ngày/u)
+ if(!pages||!qty||!span||/[-.]\d/.test(str)||!/(mỗi ngày|hằng ngày|hàng ngày|\/\s*ngày)/.test(str)||str.match(/\d+/g)?.length!==3)
+  throw Error('Bản thử cần ba số theo mẫu “50 Fanpage, 5 Reels mỗi ngày trong 10 ngày”. Chỉ thử một lệnh tại một thời điểm.')
+ if(pages>100||qty>10||span>31)throw Error('Giới hạn bản thử là 100 Page, 10 bài mỗi ngày và 31 ngày.')
+ if(/tiktok|youtube|instagram|không đăng|hủy|dừng|bỏ qua|tạm ngưng|không bình luận|không gắn/.test(str))throw Error('Lệnh nằm ngoài mẫu Facebook Reels. Hãy chọn một mẫu bên dưới.')
+ const personal=/trang cá nhân|tài khoản|nick|hồ sơ/.test(str)
+ const cart=/giỏ|gắn thẻ|banner|thẻ sản phẩm/.test(str)
+ if(!personal&&!cart&&!/chỉ cần link|chỉ dùng link/.test(str))throw Error('Hãy ghi rõ “gắn giỏ Shopee” hoặc “chỉ cần link Shopee”.')
+ return {pages,qty,span,personal,cart}
+}
+function scheduleBrief(spec,start,scenario=0,previous=[]){
+ const {pages,qty,span,personal,cart}=spec
+ const epoch=Date.parse(start+'T00:00:00Z')
+ if(!Number.isFinite(epoch)||!/^\d{4}-\d\d-\d\d$/.test(start)||new Date(epoch).toISOString().slice(0,10)!==start)throw Error('Kiểm tra ngày bắt đầu.')
+ const dates=Array.from({length:span},(_,d)=>new Date(epoch+d*86400000).toISOString().slice(0,10))
+ const slots=qty===5?[360,690,1110,1200,1320]:Array.from({length:qty},(_,j)=>390+Math.floor(j*900/qty))
+ const counts={waiting:0,ready:0,done:0,uncertain:0,comment:0},rows=[]
+ const known=new Map(previous.map(x=>[x.id,x.status]))
+ const reserved=new Set(previous.map(x=>x.p+'/'+x.date+'/'+x.time))
+ // Each calendar slot belongs to one fixed Page. Never reassign another Page's work on resume.
+ for(const [d,date] of dates.entries())for(let p=1;p<=pages;p++)for(let j=0;j<qty;j++){
+  const id='P'+pad(p)+'-'+date.replaceAll('-','')+'-'+pad(j+1)
+  const offset=Math.floor((p-1)*Math.min(60,pages)/pages)
+  const m=slots[j]+offset
+  const time=pad(Math.floor(m/60))+':'+pad(m%60),n=rows.length
+  let reason='',status='ready'
+  if(known.has(id))status=known.get(id)
+  else if(personal)reason='Cần xác định Fanpage'
+  else if(scenario===1&&p===1)reason='Thiếu quyền đăng'
+  else if(scenario===1&&p===2)reason='Chưa liên kết Shopee'
+  else if(cart)reason='Chưa xác minh thẻ mua hàng'
+  else if(scenario===2&&n<Math.min(883,pages*qty*span-1))status='done'
+  else if(scenario===2&&n===883)status='uncertain'
+  else if(scenario===2&&n===884)status='comment'
+  else if(reserved.has(p+'/'+date+'/'+time))reason='Trùng giờ đã đặt'
+  if(reason)status='waiting'
+  if(!Object.hasOwn(counts,status))throw Error('Không rõ trạng thái. Dừng để đối chiếu.')
+  counts[status]++
+  rows.push({id,p,date,time,j,status,reason})
+ }
+ return {spec,rows,counts,dates,scenario}
+}
+function simulateBrief(){
+ try{
+  const spec=brief(campaign.raw)
+  if(spec.personal||spec.cart||spec.pages*spec.qty*spec.span<885)campaign.scenario=0
+  campaign.plan=scheduleBrief(spec,campaign.start,campaign.scenario)
+  campaign.day=0;campaign.dest=0;campaign.dirty=false;draw()
+ }catch(e){campaign.plan=null;campaign.dirty=true;draw();notice(e.message)}
+}
+function dirtyCampaign(){
+ campaign.dirty=true;campaign.plan=null;$('summaryCampaign').innerHTML='<div class="box space">Lệnh đã thay đổi. Bấm Tính lịch mẫu để xem lại.</div>'
+}
+function useCommand(i){campaign.raw=campaignExamples[i];campaign.scenario=0;simulateBrief()}
+function auto(){
+ heading('Thử lệnh cho Facebook Reels · Dùng Page giả lập, không chạy MCP, không trừ lượt và không đăng.',btn('Cổng trình duyệt','go(6)','',6))
+ if(!campaign.plan&&!campaign.dirty)campaign.plan=scheduleBrief(brief(campaign.raw),campaign.start)
+ const v=campaign
+ add(panel('<div class="line"><h2>Ra lệnh cho chiến dịch</h2>'+tag('Mô phỏng ngoại tuyến')+'</div>'+
+ '<textarea id="briefInput" aria-label="Lệnh chiến dịch" rows="2" style="line-height:1.6;font-size:16px;resize:vertical" maxlength="320" oninput="campaign.raw=this.value;dirtyCampaign()">'+esc(v.raw)+'</textarea>'+
+ '<div class="line">'+row(btn('Bắt buộc có giỏ','useCommand(0)'),btn('Chỉ cần link','useCommand(1)'),btn('Thử 50 tài khoản','useCommand(2)'))+
+ row('Bắt đầu','<input type="date" aria-label="Ngày bắt đầu" value="'+esc(v.start)+'" onchange="campaign.start=this.value;dirtyCampaign()">',btn('Tính lịch mẫu','simulateBrief()','primary',12))+'</div>'+
+ '<small>Chỉnh 3 số trong câu mẫu để đổi số Page, số Reels mỗi ngày và số ngày. Bộ đọc lệnh giới hạn theo mẫu, chưa hiểu mọi chỉ dẫn tự do. Giờ Việt Nam.</small>'))
+ add('<div id="summaryCampaign"></div>');showCampaign()
+ add(panel('<details><summary>Nguồn và quy tắc dự kiến · Chỉ xem bố cục</summary><div class="stack space">'+pick('Kênh nguồn',channels)+check('Lọc video đã xử lý')+check('Render theo mẫu')+check('Chờ duyệt trước khi đăng')+'</div></details>'))
+}
+const actionTexts={ready:'Có thể xếp lịch mẫu',done:'Đã đăng mẫu',uncertain:'Đối soát mã bài',comment:'Chỉ làm lại bình luận'}
+function showCampaign(){
+ const {plan,day,dest}=campaign
+ const box=$('summaryCampaign')
+ if(!plan){box.innerHTML='<p class="space">Chưa có lịch hợp lệ.</p>';return}
+ const {spec,dates,rows,counts}=plan,{pages,qty,span,cart,personal}=spec
+ const focus=rows.filter(r=>r.p===dest+1&&r.date===dates[day])
+ const optionsFor=(arr,k)=>arr.map((v,i)=>'<option value="'+i+'" '+(i===k?'selected':'')+'>'+v+'</option>').join('')
+ const select=(name,key,arr,k)=>'<select aria-label="'+name+'" onchange="campaign.'+key+'=this.selectedIndex;showCampaign()">'+optionsFor(arr,k)+'</select>'
+ const controls=personal||cart?'':row(...['Đủ quyền mẫu',pages===1?'1 Page lỗi':'2 Page lỗi','Thử khôi phục'].slice(0,rows.length<885?2:3).map((label,i)=>btn(label,'campaign.scenario='+i+';simulateBrief()',i===plan.scenario?'on':'')))
+ const problem=personal?'Đăng nhập tài khoản chưa xác định được đích đăng. Cần chọn Page do từng tài khoản quản lý rồi loại Page trùng.':cart?'Yêu cầu có giỏ. Chưa xác minh được cách gắn thẻ Shopee qua API đăng Reels. Giữ toàn bộ ở trạng thái chờ, không tự đổi sang link.':plan.scenario===1?'Page 01 thiếu quyền đăng. Page 02 (nếu có) chưa liên kết Shopee. Giữ chỗ cho đúng Page và đúng ngày.':plan.scenario===2?'Khôi phục mẫu với '+vn(counts.done)+' bài đã đăng, '+counts.uncertain+' bài cần xác nhận mã và '+counts.comment+' bình luận lỗi. Không tạo lại bài đã gửi.':'Giả sử từng Page đã cấp quyền đăng, bình luận và có link Shopee hợp lệ. Mỗi dòng đại diện cho một video cần sản xuất.'
+ const states=[['Mục tiêu · '+vn(pages*qty)+' bài/ngày',vn(rows.length)+' bài'],['Có thể lên lịch giả lập',vn(counts.ready)],['Tạm giữ hoặc cần xử lý',vn(counts.waiting+counts.comment+counts.uncertain)]]
+ const schedule=table(['Giờ','Mã việc mẫu','Nội dung dự kiến','Trạng thái',''],focus.map(r=>[r.time,r.id,['Giới thiệu','Cách sử dụng','Góc nhìn chi tiết','Giải đáp','Gợi ý lựa chọn','So sánh','Bối cảnh','Bảo quản','Phối hợp','Tổng kết'][r.j],tag(r.reason||actionTexts[r.status],r.status==='ready'||r.status==='done'),btn('Xem việc','viewWork('+r.j+')')]))
+ box.innerHTML=panels(states)+panel('<div class="line"><h2>'+dayLabel(dates[0])+' – '+dayLabel(dates.at(-1))+'</h2>'+controls+'</div>'+
+ '<p>'+pages+(personal?' tài khoản chưa gán Page':' Fanpage')+' × '+qty+' bài/ngày × '+span+' ngày. '+problem+'</p>'+
+ '<div class="line">'+row(select('Ngày xem','day',dates.map(dayLabel),day),select('Đích xem','dest',Array.from({length:pages},(_,i)=>(personal?'Hồ sơ ':'Page ')+pad(i+1)),dest))+
+ btn('Xuất lịch mẫu CSV','saveDemoCsv()')+'</div>'+schedule+
+ '<small>Cố định lịch theo từng Page. Không đổi ngày để bù bài lỗi. Mã việc khác nhau không chứng minh video khác nội dung. Các trạng thái trên chỉ dùng để thử giao diện.</small>')
+}
+function viewWork(j){
+ const {plan,day,dest}=campaign
+ const r=plan.rows.find(x=>x.p===dest+1&&x.date===plan.dates[day]&&x.j===j)
+ const link='[link mẫu · '+r.id+']'
+ const i=(day*plan.spec.qty+dest+j)%titles.length
+ const phrases=['Gợi ý cho một ngày gặp bạn','Cùng xem dáng khi mặc','Nhìn gần một chút','Điều chị em hay hỏi','Chọn mẫu cho dịp tới','Hai cách chọn đồ','Thử đổi góc nhìn','Một lưu ý khi chăm đồ','Phối cùng phụ kiện','Xem lại tổng thể']
+ const message=phrases[j]+' – '+titles[i]+'. Xem sản phẩm bên dưới. #ThoiTrangNu #GoiYMacDep'
+ const detail=plan.spec.personal?'Chưa có Page đích':plan.spec.cart?'Cần xác nhận có thẻ đúng sản phẩm trước khi đăng':'Đã chọn chế độ chỉ cần link'
+ pop('Chi tiết mẫu · '+r.id,
+ '<div class="line"><b>'+dayLabel(r.date)+' · '+r.time+'</b>'+tag(r.reason||actionTexts[r.status])+'</div>'+
+ '<div class="inset"><b>1. Chọn hàng và tạo video</b><p>'+titles[i]+' · Muse · video dọc mới</p><small>Chưa gửi lệnh. Cần kiểm tra đúng sản phẩm, quyền sử dụng, trùng nội dung và ngân sách.</small></div>'+
+ '<div class="inset"><b>2. Mô tả minh họa</b><p>'+esc(message)+'</p><small>Có liên kết tiếp thị. Trang có thể nhận hoa hồng khi bạn mua hàng.</small></div>'+
+ '<div class="inset"><b>3. Sản phẩm</b><p>'+detail+'</p></div>'+
+ '<div class="inset"><b>4. Bình luận sau khi có mã bài</b><p>Chị xem mẫu '+titles[i]+' tại đây nhé. '+link+'</p><small>Đối chiếu mã bình luận riêng. Nếu thiếu thì chỉ xử lý bình luận.</small></div>'+
+ '<small>Đây là ví dụ cố định theo mẫu. Chưa có video, đường dẫn mua hàng hay đơn hàng thật.</small>'+btn('Đóng','closePop()','primary'))
+}
+function saveDemoCsv(){
+ const plan=campaign.plan
+ if(!plan||campaign.dirty)return
+ const rows=[['Chế độ','Đích giả lập','Ngày','Giờ VN','Mã việc','Sản phẩm','Trạng thái'],...plan.rows.map(r=>['MÔ PHỎNG', (plan.spec.personal?'Hồ sơ ':'Page ')+pad(r.p),r.date,r.time,r.id,plan.spec.personal?'Chưa xác định':plan.spec.cart?'Cần giỏ':'Chỉ link',r.reason||actionTexts[r.status]])]
+ const content=rows.map(fields=>fields.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8'}));a.download='MinMin-lich-mo-phong.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
 function motion(){form('Ghép chuyển động tham chiếu với nhân vật',item(project)+pick('Nhân vật',['Mẫu 01','Mẫu 02'])+provider())}
 function cut(){form('Cắt đoạn và tạo giọng đọc',item(project)+field('Độ dài đoạn (giây)','<input type="number" min="1" value="5">')+voices()+field('Nội dung đọc','<textarea></textarea>'))}
 
@@ -162,7 +281,7 @@ function distribute(items,dest,slots,start,gap,rest,existing){
  return out
 }
 function publish(){
- heading('Lịch theo giờ Việt Nam · Mỗi video được chia cho một kênh trong lô.',btn('Thử chia 58 video','demoBatch()')+btn('Hồ sơ trình duyệt','go(6)','',6))
+ heading('Lịch theo giờ Việt Nam · Mỗi video được chia cho một kênh trong lô.',btn('Ra lệnh chiến dịch','go(9)','',9)+btn('Thử chia 58 video','demoBatch()')+btn('Hồ sơ trình duyệt','go(6)','',6))
  if(planStep!==-1){planner();return}
  add('<div class="space">'+track(['1. Page & kênh · '+selectedChannels.size,'2. Quản lý video · '+publishIds.size,'3. Danh sách đăng · '+drafts.length],pub,'pub')+'</div>')
  if(pub===0){
