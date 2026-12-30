@@ -1,4 +1,12 @@
-# MinMin Aff · Windows 0.8.1
+# MinMin Aff · Windows 0.9
+
+**[Hướng dẫn dùng Chiến dịch](ung-dung/CHIEN-DICH.md)** · [Bộ lập lịch](ung-dung/plan9.py) · [Kiểm thử](ung-dung/test_plan9.py)
+
+Lập phương án từ số kênh, số bài mỗi ngày và thời lượng chiến dịch. Đối chiếu lịch và tệp trước khi tạo nháp, chuẩn bị nội dung và link cho từng bài, chuyển đến bàn duyệt, bật nhóm lịch Facebook đã được xác nhận và theo dõi hoa hồng theo mã. Phần đăng, bình luận và gắn thẻ đã thử trên trang mô phỏng. Cần kiểm tra quyền và giao diện nền tảng thật trước khi vận hành.
+
+Bản này là cập nhật cho máy đã có ứng dụng nền. Chạy `python -B install_campaign.py` trong thư mục ứng dụng sau khi chép mã cập nhật. Kho công khai giữ bản xem trước 0.3 và phần nâng cấp Windows.
+
+## Sản phẩm và hoa hồng · 0.8.1
 
 **Bản đang dùng trên Windows** mở bằng `MinMin Affiliate.cmd`. [Bản cập nhật tìm hàng và sổ hoa hồng](ung-dung/KET-NOI.md) bổ sung cho ứng dụng Windows 0.8 đã cài. Mã cập nhật nằm trong [ung-dung](ung-dung). Bộ cài nền, video, danh mục kinh doanh, báo cáo cá nhân và khóa API được giữ tại máy.
 

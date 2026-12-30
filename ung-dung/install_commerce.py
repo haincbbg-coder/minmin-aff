@@ -21,7 +21,7 @@ def install():
         raw=path.read_bytes()
         sep='\r\n' if b'\r\n' in raw else '\n'
         text=raw.decode('utf-8').replace('\r\n','\n')
-        if new in text:
+        if new in text or (name=='ops6.py' and "op.startswith('shop.')" in text and "return commerce.handle(o)" in text):
             continue
         if text.count(old)!=1:
             raise SystemExit('Không nhận diện đúng phiên bản '+name)

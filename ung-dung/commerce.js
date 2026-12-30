@@ -180,7 +180,7 @@ const shop9=(()=>{
       <td class="cost9">${x.calculated?'≈ ':''}${money(x.fee)}<span class="sub9">${x.rate==null?'—':num(x.rate)+'%'}</span></td>
       <td>${date(x.day)}<span class="sub9">${html(x.source)} · ${html(x.account)}</span></td>
       <td><div class="actions9">${btn('star:'+i,x.star?'★ Đã lưu':'☆ Lưu',x.star?'on9':'')}
-      ${x.url?btn('url:'+i,'Chép link SP'):''}${x.link?btn('link:'+i,'Chép link AFF'):''}${video?btn('video:'+i,'Duyệt video'):''}</div></td></tr>`
+      ${x.url?btn('url:'+i,'Chép link SP'):''}${x.link?btn('link:'+i,'Chép link AFF'):''}${video?btn('video:'+i,'Duyệt video'):''}${x.site==='shopee'&&x.url?btn('plan:'+i,'Lập chiến dịch'):''}${x.source==='Kho Shopee'?btn('muse:'+i,'Soạn cho Muse'):''}</div></td></tr>`
   }
   function csv(sample){
     const header=data.headers[kind],a=[header]
@@ -209,6 +209,17 @@ const shop9=(()=>{
     if(k==='sample'||k==='export'){csv(k==='sample');return}
     if(k==='import'&&!file){$('file9').click();return}
     if(k==='video'){Object.assign(R7,{scope:'all',mode:'all',term:x.id,offset:0,activated:true});go(13);return}
+    if(k==='plan'){campaign9.product=x.id;go(15);return}
+    if(k==='muse'){
+      working=true
+      try{
+        report('Đang đối chiếu ảnh, mã hàng và hàng đợi…')
+        const r=await ops6('campaign.muse',{sku:x.id,url:x.url})
+        if(id!==seq||!view.isConnected)return
+        campaign9.seed=r.brief;L8.tab=2;L8.brief=null;go(14)
+      }catch(e){if(id===seq)report(e.message,true)}finally{working=false}
+      return
+    }
     working=true
     const target=kind
     try{

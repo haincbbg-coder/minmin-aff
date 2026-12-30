@@ -30,7 +30,8 @@ def inject(html):
     src = (HERE / 'commerce.js').read_text('utf-8-sig')
     before = before.replace('if(i===14){home8();',
         'if((i===8||i===10)&&!shop9.legacy){shop9.open(i);window.scrollTo(0,0);return}if(i===14){home8();', 1)
-    return before.replace('class="kbd">0.8</span>', 'class="kbd">0.8.1</span>') + '\n' + src + '\n' + sep + after
+    from campaign9 import inject as campaign_view
+    return campaign_view(before.replace('class="kbd">0.8</span>', 'class="kbd">0.8.1</span>') + '\n' + src + '\n' + sep + after)
 
 
 def check(cond, message):
