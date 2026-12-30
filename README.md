@@ -1,10 +1,31 @@
-# MinMin Aff · Duyệt giao diện 0.2
+# MinMin Aff · Duyệt giao diện 0.3
 
 Một ứng dụng Windows dự kiến có hai khu vực **AutoVid** và **King Muse**, dùng chung thư viện, tài khoản, lịch đăng và báo cáo. Tên khu vực bám theo ảnh và hướng dẫn gốc.
 
 [Đối chiếu 35 nhóm thao tác và mở danh mục 62 video](docs/doi-chieu.md) · [Mã giao diện](preview/index.html) · [Kiểm thử](review_test.py)
 
 **Mở trên Windows** · Vào [preview/index.html](preview/index.html), chọn Download raw file, mở tệp đã tải bằng Chrome hoặc Edge. Bản GitHub dùng hình vẽ. Nút **Chọn ảnh minh họa** cho phép xem với tối đa 12 ảnh tại máy. Bản mẫu không cần máy chủ và không yêu cầu đăng nhập. Tải lại trang sẽ đặt lại dữ liệu.
+
+## Ra lệnh chiến dịch · Mô phỏng
+
+Mở **Ra lệnh chiến dịch** hoặc **Tự động hóa**. Chọn một trong ba lệnh mẫu, sửa ba con số và ngày bắt đầu, rồi chọn **Tính lịch mẫu**. Bộ đọc lệnh chỉ nhận các mẫu đã định, chưa có AI hiểu chỉ dẫn bất kỳ. Dữ liệu được tính tại máy và mất khi tải lại trang. Không có lệnh gửi tới tài khoản thật.
+
+| Tình huống giả lập | Kết quả cần thấy |
+| --- | --- |
+| 50 tài khoản Facebook | Tạm giữ. Tài khoản đăng nhập có thể quản lý nhiều Page hoặc không có Page. Phải xác định đúng đích đăng và loại trùng. |
+| 50 Fanpage yêu cầu thẻ Shopee | Tạm giữ nếu không xác minh được quyền gắn thẻ mua hàng. Không tự thay bằng link. |
+| 50 Fanpage chỉ cần bình luận có link, đủ quyền | 5 Reels/Page/ngày trong 10 ngày, 2.500 mã việc. Mỗi Page có 50 lịch. |
+| Hai Page lỗi | 100 việc chờ, còn 2.400 việc có thể xếp lịch trong giả lập. |
+| Thử khôi phục lô 2.500 việc | 883 bài mẫu đã đăng, 1 bài chưa rõ kết quả, 1 bình luận lỗi, 1.615 bài còn chờ đăng. Chỉ xử lý bình luận lỗi sau khi nhận diện đúng bài. |
+
+Lịch chiến dịch cố định theo Page, ngày và thứ tự trong ngày. Mỗi Page có độ lệch trong một giờ, phục vụ phân bổ công việc. Nếu một giờ đã bị chiếm, việc được giữ lại để xử lý. Cơ chế này độc lập với bộ chia đều lô video theo số kênh trong **Quản lý đăng bài**. Nút **Xem việc** minh họa mẫu nội dung và đường dẫn giả. Nút **Xuất lịch mẫu CSV** chỉ xuất lịch, không tạo video hay link.
+
+## Quyền cần kiểm tra khi triển khai
+
+- [Meta Reels Publishing API](https://developers.facebook.com/documentation/video-api/guides/reels-publishing) và [bình luận](https://developers.facebook.com/docs/graph-api/reference/object/comments/) có các quyền khác nhau. Chỉ đưa Page đã được cấp quyền vào lịch thật. Cổng trình duyệt không thay thế quyền truy cập của nền tảng.
+- [Open API Shopee Affiliate](https://open-api.affiliate.shopee.vn/explorer/v2) có thao tác tạo link và báo cáo. Cần kiểm tra quyền tài khoản, sản phẩm và cách gắn mã theo dõi cho từng liên kết.
+- [Chương trình Facebook và Shopee](https://help.shopee.vn/portal/10/article/190889) có quy trình liên kết riêng. [Hướng dẫn Meta](https://www.facebook.com/business/learn/lessons/facebook-affiliate-partnerships) giới hạn việc tự nhận link ở mô tả hoặc bình luận cấp đầu trong ứng dụng Facebook. Không suy ra có thẻ mua hàng từ việc thêm link qua API. [Đăng chéo Shopee Video sang Facebook](https://help.shopee.vn/portal/10/article/209209) là một luồng khác cần kiểm tra trên tài khoản đủ điều kiện.
+- Kiểm thử tài khoản nhỏ trước khi tăng công suất. Cần đo số video độc lập đạt chất lượng mỗi ngày, chi phí, khả năng kiểm soát lệnh dừng, giới hạn thực tế và phục hồi sau khi mất kết nối. Cần lưu độc lập mã chiến dịch, mã video, mã bài, mã bình luận và kết quả kiểm tra sản phẩm.
 
 ## Thử các luồng chính
 
