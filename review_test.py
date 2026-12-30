@@ -83,6 +83,55 @@ with sync_playwright() as pw:
  if(run([{c:0,i:70,day:'2026-12-31',time:'06:00'}])[0].time!=='11:30')throw Error('conflict')
  return [count,jobs.at(-1),run(jobs).length]
  }"""))
+ click('Tự động hóa')
+ snap('command')
+ def counts():return t.evaluate('campaign.plan.counts')
+ assert counts()['waiting']==2500
+ click('Thử 50 tài khoản')
+ assert t.evaluate("campaign.plan.spec.personal") and counts()['waiting']==2500
+ click('Chỉ cần link')
+ assert counts()['ready']==2500
+ click('2 Page lỗi')
+ assert counts()['waiting']==100 and counts()['ready']==2400
+ click('Thử khôi phục')
+ assert counts()==dict(ready=1615,done=883,uncertain=1,comment=1,waiting=0)
+ t.get_by_label("Ngày xem").select_option('9')
+ t.get_by_label("Đích xem").select_option('49')
+ click('Xem việc')
+ assert 'P50-20270110-01' in t.locator('#modal').inner_text()
+ click('Đóng')
+ snap('resume')
+ with t.expect_download() as d:
+  click('Xuất lịch mẫu CSV')
+ import csv
+ with open(d.value.path(),encoding='utf-8-sig',newline='') as f:
+  data=list(csv.reader(f))
+ assert len(data)==2501 and len({row[4] for row in data[1:]})==2500
+ click('Chỉ cần link')
+ print(t.evaluate("""()=>{
+ const {spec,rows,dates}=campaign.plan
+ const personal=brief("50 tài khoản Facebook, mỗi một tài khoản một ngày tạo 5 post trong vòng 10 ngày")
+ if(!personal.personal||personal.pages!==50||personal.span!==10||personal.qty!==5)throw Error('wrong destination')
+ const unique=new Set(rows.map(x=>x.id))
+ const stats=Object.groupBy(rows,x=>x.p+'/'+x.date)
+ if(unique.size!==2500||Object.keys(stats).length!==500||Object.values(stats).some(a=>a.length!==5)||dates.length!==10||rows.some(r=>r.date>dates[9]||r.time>='23:00'||r.time<'06:00'))throw Error('quota')
+ const prior=rows.slice(0,883).map(x=>({...x,status:'done'}))
+ const resumed=scheduleBrief(spec,campaign.start,0,prior)
+ if(resumed.counts.ready!==1617||resumed.rows.some((x,i)=>x.id!==rows[i].id||x.time!==rows[i].time))throw Error('resume')
+ const busy=scheduleBrief(spec,campaign.start,0,[{...rows[0],id:'external'}])
+ if(busy.counts.waiting!==1||busy.rows.at(-1).date!==dates[9])throw Error('occupied')
+ const again=scheduleBrief(spec,campaign.start,0,rows.map(x=>({...x,status:'done'})))
+ if(again.counts.ready!==0)throw Error('duplicate')
+ return {days:dates.length,rows:rows.length,dayPageGroups:Object.keys(stats).length,after883:resumed.counts.ready,repeated:again.counts.ready}
+ }"""))
+ t.get_by_label("Lệnh chiến dịch").fill("12 Page, mỗi Page 3 bài mỗi ngày trong 7 ngày. Chỉ cần link.")
+ click('Tính lịch mẫu')
+ assert counts()['ready']==252
+ t.get_by_label("Lệnh chiến dịch").fill("Làm đi")
+ click('Tính lịch mẫu')
+ assert t.evaluate('campaign.plan===null')
+ click('Đã hiểu')
+ click('Bắt buộc có giỏ')
  for w in [1366,1920,390]:
   t.set_viewport_size({'width':w,'height':768})
   for j in range(20):
