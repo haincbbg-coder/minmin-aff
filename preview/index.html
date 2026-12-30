@@ -9,8 +9,11 @@ main{margin-left:224px}header{position:sticky;top:0;background:var(--bar);color:
 @media(max-width:1200px){aside{width:195px}main{margin-left:195px}footer{left:195px}section{padding:18px 17px 110px}header{padding:0 12px}header button{padding:8px}.brand{font-size:17px}.scene{grid-template-columns:repeat(3,1fr)}.scene>div:last-child{grid-column:1/-1}.grid{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}}
 @media(max-width:920px){.split,.cols{grid-template-columns:1fr}header{overflow:auto}.demo{white-space:nowrap}footer{flex-wrap:wrap;padding:8px}.wide{display:none}}
 @media(max-width:700px){aside{position:static;width:100%;display:block;padding:10px}.brand,.profile,.group{display:none}nav{display:flex;overflow:auto;margin-top:8px}.nav{width:auto}main{margin:0}footer{left:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}section{padding:15px 12px 160px}.info{padding:8px}button{font-size:13px;padding:8px}.track{overflow:auto}.line{gap:8px}h1{font-size:22px}header{height:50px}.filters select{max-width:100%}}
+
+aside{scrollbar-width:thin;scrollbar-color:#6493c7 transparent}.nav{padding:9px 12px}.group{margin:15px 12px 6px}.paired{display:grid;grid-template-columns:31% 1fr;gap:16px;align-items:start}.hero{height:clamp(255px,40vh,490px);overflow:hidden;border-radius:8px;background:var(--bg)}.hero img{object-fit:contain}.candidate{display:flex;gap:13px;align-items:center;border:1px solid var(--line);padding:13px;border-radius:9px}.candidate.sel{background:var(--mint);border-color:var(--green)}.candidate .thumb{width:64px;height:83px}.candidate p{margin:5px 0}.inset{background:var(--bg);padding:15px;border-radius:8px}.inset p{margin:8px 0;color:var(--muted)}a{color:var(--blue)}.cols>*{min-width:0}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.stack button{max-width:100%;overflow:hidden}.table td{overflow-wrap:anywhere}.table table{min-width:630px}.table .ghost{white-space:normal;text-align:left;color:var(--blue);padding:3px;min-width:108px}.table td>a{white-space:nowrap}.field>*{max-width:100%}.track{overflow:auto}.scene .line{gap:3px}.scene button{padding:7px}.grow{overflow-wrap:anywhere}.profile{margin-top:15px}input,select{max-width:100%}.stack{grid-template-columns:minmax(0,1fr)}.track button{min-width:max-content;padding:8px 6px}.row{min-width:0}.stack .row button{flex-shrink:0}.box{min-width:0}body:not(.dark) aside{background:linear-gradient(165deg,#087ee5,#085cc7);color:white}body:not(.dark) .group,body:not(.dark) .profile small{color:#d2e9ff}body:not(.dark) .nav.active{background:white;color:#0867c9}body:not(.dark) .switch{background:#0057b0}body:not(.dark) .switch .active{background:#fff;color:#085bb7}body:not(.dark) header{background:#087ee5}.dark aside{background:linear-gradient(165deg,#113e5d,#0c233c)}.dark .nav.active{background:#1b4968;color:#7cd3ff}
+@media(max-width:980px){.paired,.cols{grid-template-columns:minmax(0,1fr)}.candidate{flex-wrap:wrap}.candidate .grow{min-width:130px}}@media(max-width:700px){.nav{flex:none}.row.wrap{max-width:100%}.box{padding:12px}.candidate .grow{flex-basis:100%}footer{gap:6px}.scene button{padding:6px}.scene{gap:5px}.scene small{font-size:11px}.stack .row{flex-wrap:wrap}.stack .row .grow{flex-basis:110px}section{padding-bottom:190px}}
 </style>
-<aside><div class="brand"><div class="logo"><svg viewBox="0 0 30 30"><path d="M4 23V7l11 11L26 7v16" stroke="white" stroke-width="4" fill="none" stroke-linejoin="round"/></svg></div><div>MinMin <em>Aff</em></div></div><div id="switcher" class="switch"></div><nav id="nav"></nav><div class="profile row"><div class="avatar">MM</div><div><b>MinMin Studio</b><br><small>Windows · UI 0.1</small></div></div></aside>
+<aside><div class="brand"><div class="logo"><svg viewBox="0 0 30 30"><path d="M4 23V7l11 11L26 7v16" stroke="white" stroke-width="4" fill="none" stroke-linejoin="round"/></svg></div><div>MinMin <em>Aff</em></div></div><div id="switcher" class="switch"></div><nav id="nav"></nav><div class="profile row"><div class="avatar">MM</div><div><b>MinMin Studio</b><br><small>Windows · UI 0.2</small></div></div></aside>
 <main><header id="top"></header><section id="view"></section></main><footer id="foot"></footer><dialog id="modal"></dialog>
 
 <script>
@@ -29,11 +32,11 @@ const $=id=>document.getElementById(id), paths=[
 'M12 4v16M4 12h16','M4 12h16m-6-6 6 6-6 6','M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9','M4 12l5 5L20 6','M3 12h3l3-9 5 18 3-9h4'];
 function icon(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[i]+'"/></svg>'}
 const btn=(s,a,c='',i)=>'<button class="'+c+'" onclick="'+a+'">'+(i==null?'':icon(i))+s+'</button>', esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'), options=(list,sel)=>list.map(x=>'<option '+(x===sel?'selected':'')+'>'+esc(x)+'</option>').join(''),field=(label,content)=>'<label class="field"><span>'+label+'</span>'+content+'</label>',pick=(label,list,action='',v)=>field(label,'<select onchange="'+action+'">'+options(list,v)+'</select>'),check=(label,v=true)=>'<label class="row"><input type="checkbox" '+(v?'checked':'')+'>'+label+'</label>';
-const titles=['Bộ hoa đỏ đón Tết','Đầm xanh cổ nơ','Bộ lụa vàng nhạt','Bộ dài tay màu xám','Set kem dạo phố','Bộ xanh ngọc','Bộ hoa tím nhạt','Đầm trắng chấm bi','Váy hoa mùa hè','Set đen thanh lịch','Bộ xanh cổ vịt','Đầm đen xòe'],channels=['Tết an nhiên','Mặc đẹp mỗi ngày','Góc thời trang'],sources=['TikTok','Facebook','YouTube'],dur=[20,32,28,17,35,22,18,30,25,29,16,38],done=new Set([2,4,5,8,11]),chosen=new Set([0,1]),accounts=['Muse 01','Muse 02','Google Flow 01'],pics=window.photos||[],names=['Quét & tải video','Thư viện video','Render hàng loạt','Quản lý đăng bài','Số liệu & phân tích','Hoa hồng Shopee','Kết nối Chrome','Video to Video','Nhân vật','Tự động hóa','Tài khoản AI','Motion Control','Cắt video & TTS'];
-let king=false,dark=false,page=1,filter=0,query='',src='',account=accounts[0],step=2,project=0,pub=0,selectedChannels=new Set([0]),drafts=[],jobs=[],focusScene=0,voice='Nữ miền Bắc',mode=0;
+const titles=['Bộ hoa đỏ đón Tết','Đầm xanh cổ nơ','Bộ lụa vàng nhạt','Bộ dài tay màu xám','Set kem dạo phố','Bộ xanh ngọc','Bộ hoa tím nhạt','Đầm trắng chấm bi','Váy hoa mùa hè','Set đen thanh lịch','Bộ xanh cổ vịt','Đầm đen xòe'],channels=['Tết an nhiên','Mặc đẹp mỗi ngày','Góc thời trang'],sources=['TikTok','Facebook','YouTube'],dur=[20,32,28,17,35,22,18,30,25,29,16,38],done=new Set([2,4,5,8,11]),chosen=new Set([0,1]),accounts=['Muse 01','Muse 02','Google Flow 01'],pics=window.photos||[],names=['Quét & tải video','Thư viện video','Render hàng loạt','Quản lý đăng bài','Số liệu & phân tích','Hoa hồng Shopee','Cổng trình duyệt','Video to Video','Nhân vật','Tự động hóa','Tài khoản AI','Motion Control','Cắt video & TTS','Theo dõi kênh','Kết quả','Ghép sản phẩm','Trợ lý AI','Cài đặt chung','Link thành video','Đối chiếu gốc'];
+let king=false,dark=false,page=1,filter=0,query='',src='',account=accounts[0],step=2,project=0,selectedChannels=new Set([0]),drafts=[],jobs=[],focusScene=0,voice='Nữ miền Bắc',mode=0;
 function photo(i,cls='photo',pos=0){return '<img class="'+cls+'" alt="'+esc(titles[i])+'" style="object-position:50% '+[23,45,70][pos]+'%" src="'+(pics[i]||fallback(i))+'">'}
 function fallback(i){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260"><rect width="220" height="260" fill="hsl('+i*47+',40%,87%)"/><path fill="hsl('+i*47+',52%,42%)" d="M85 42q25 38 50 0l45 24-20 42-17-10-5 25 42 94q-66 21-140 0l42-94-5-25-17 10-20-42z"/><path stroke="white" stroke-width="6" d="M82 123h56"/></svg>')}
-function go(p){page=p;draw();scrollTo(0,0)}
+function go(p){if(p!==3&&!(p===15&&returnPage===3))planStep=-1;if(page===15&&p!==15)returnPage=0;page=p;draw();scrollTo(0,0)}
 function change(k){if(k&&!chosen.has(project)&&chosen.size)project=[...chosen][0];king=k;dark=k;go(k?7:1)}
 function pop(title,html){$('modal').innerHTML='<div class="line"><h2>'+esc(title)+'</h2>'+btn('✕','closePop()','ghost')+'</div><div class="stack space">'+html+'</div>';$('modal').showModal()}
 function closePop(){$('modal').close()}
@@ -41,16 +44,16 @@ function notice(s){pop('Bản duyệt giao diện','<p>'+esc(s)+'</p>'+btn('Đã
 function draw(){
  document.body.className=dark?'dark':'';
  $('switcher').innerHTML=['AutoVid','King Muse'].map((v,i)=>btn(v,'change('+i+')',king==i?'active':'')).join('');
- const groups=king?{'SẢN XUẤT':[7,11,8,1,12],'PHÂN PHỐI':[3,5],'HỆ THỐNG':[10,6]}:{'NGUỒN VIDEO':[0,1],'XỬ LÝ':[2,12,9],'PHÂN PHỐI':[3,4,5],'HỆ THỐNG':[10,6]};
- $('nav').innerHTML=Object.entries(groups).map(([g,l])=>'<div class="group">'+g+'</div>'+l.map(i=>btn(names[i],'go('+i+')','nav '+(page===i?'active':''),i===11?15:i===12?7:i)).join('')).join('');
- $('top').innerHTML=(king?[['Thư viện',1],['Nhân vật',8],['Cảnh & lời',7],['Lịch đăng',3]]:[['Quét',0],['Thư viện · '+titles.length,1],['Render',2],['Đã xuất · '+done.size,14],['Đăng',3]]).map(([v,i])=>btn(v,i===14?'filter=2;go(1)':'filter=0;go('+i+')',page===i&&!(i===1&&filter===2)||i===14&&filter===2&&page===1?'current':'')).join('<span>›</span>')+'<div class="grow"></div><div class="demo">Dữ liệu mẫu</div>'+btn(account,'go(10)','wide',10)+btn(dark?'☀':'','dark=!dark;draw()','',dark?null:13).replace('<button','<button aria-label="Đổi sáng tối"');
+ const groups=king?{'SẢN XUẤT':[0,7,11,8,1,15,18],'PHÂN PHỐI':[3,5],'HỆ THỐNG':[6,10,17,19]}:{'NGUỒN VIDEO':[0,13,1,15],'XỬ LÝ':[2,12,9,16],'PHÂN PHỐI':[3,4,5],'HỆ THỐNG':[6,10,17,19]};
+ $('nav').innerHTML=Object.entries(groups).map(([g,l])=>'<div class="group">'+g+'</div>'+l.map(i=>btn(names[i],'go('+i+')','nav '+(page===i?'active':''),[0,1,2,3,4,5,6,7,8,9,10,15,7,4,2,5,9,10,7,1][i])).join('')).join('');
+ $('top').innerHTML=(king?[['Thư viện',1],['Nhân vật',8],['Cảnh & lời',7],['Lịch đăng',3]]:[['Quét',0],['Thư viện · '+titles.length,1],['Render',2],['Đã xuất · '+done.size,14],['Đăng',3]]).map(([v,i])=>btn(v,i===14?'filter=2;go(1)':'filter=0;go('+i+')',page===i&&!(i===1&&filter===2)||i===14&&filter===2&&page===1?'current':'')).join('<span>›</span>')+'<div class="grow"></div><div class="demo">Mô phỏng · 0.2</div>'+btn(account,'go(10)','wide',10)+btn(dark?'☀':'','dark=!dark;draw()','',dark?null:13).replace('<button','<button aria-label="Đổi sáng tối"');
  $('foot').style.display='none';
- [scan,library,render,publish,stats,stats,extension,studio,characters,auto,providers,motion,cut][page]();
+ [scan,library,render,publish,stats,stats,extension,studio,characters,auto,providers,motion,cut,watchList,library,matchShop,assistantUI,settings,productUI,evidence][page]();
 }
 function footer(html){$('foot').style.display='flex';$('foot').innerHTML=html}
 function heading(sub,actions=''){$('view').innerHTML='<div class="line"><div><h1>'+names[page]+'</h1><div class="sub">'+sub+'</div></div><div class="row wrap">'+actions+'</div></div>'}
 function library(){
- heading('Chọn video nguồn để dựng hàng loạt hoặc chỉnh từng cảnh.',btn('Chọn ảnh minh họa','choosePics()', '',11)+btn('Quét video','go(0)','primary',0));
+ heading('Chọn video nguồn để dựng hàng loạt hoặc chỉnh từng cảnh.',btn('Ghép sản phẩm','returnPage=1;setLink([...chosen][0]??0)','',5)+btn('Chọn ảnh minh họa','choosePics()', '',11)+btn('Quét video','go(0)','primary',0));
  $('view').innerHTML+='<div class="filters">'+['Tất cả · '+titles.length,'Chưa render · '+(titles.length-done.size),'Đã xuất · '+done.size].map((x,i)=>btn(x,'filter='+i+';draw()',filter===i?'on':'')).join('')+'<div class="search">'+icon(0)+'<input aria-label="Tìm video" placeholder="Tìm video, tên kênh…" value="'+esc(query)+'" oninput="query=this.value;tiles()"></div><select aria-label="Nguồn" onchange="src=this.selectedIndex?this.value:\'\';tiles()">'+options(['Tất cả nền tảng',...sources],src)+'</select></div><div class="line" style="margin-bottom:13px"><label class="row"><input type="checkbox" id="all" onchange="selectAll(this.checked)"><span id="total"></span></label><small>Thời trang nữ　 /　 Video dọc 9:16</small></div><div class="grid" id="tiles"></div>';tiles()
 }
 function visible(){return titles.map((x,i)=>i).filter(i=>(!filter||done.has(i)===(filter===2))&&(!src||sources[i%3]===src)&&(titles[i]+' '+channels[i%3]).toLowerCase().includes(query.toLowerCase()))}
@@ -64,48 +67,232 @@ function track(labels,n,key){return '<div class="track">'+labels.map((s,i)=>btn(
 function item(i,tail=''){return '<div class="row">'+photo(i,'thumb')+'<div class="grow"><b>'+titles[i]+'</b><br><small>'+dur[i]+' giây · '+sources[i%3]+'</small></div>'+tail+'</div>'}
 function studio(){
  heading('Dự án / Thời trang nữ　 ·　 '+dur[project]+' giây　 ·　 3 cảnh',btn('Thư viện','go(1)','',1)+btn('Chọn tài khoản','go(10)','',10))
- const list=[...new Set([project,...chosen,2,5])],key=project+'-',end=dur[project],times=[0,Math.round(end*.25),Math.round(end*.65),end],s=states[project]??=[true,true,false];
- const tabs=list.map(i=>btn(titles[i],'project='+i+';draw()',i===project?'on':'')).join('');
+ const list=[...new Set([project,...chosen,2,5])],key=project+'-',end=dur[project],times=cuts(project),s=states[project]??=[true,true,false];
+ const tabs=list.map(i=>btn(esc(tabNames[i]||titles[i]),'project='+i+';draw()',i===project?'on':'').replace('<button','<button title="Bấm đúp để đổi tên" ondblclick="renameTab('+i+')"')).join('');
  const settings=['<b>Video nguồn</b>'+item(project)+btn('Đổi nguồn từ thư viện','go(1)'),' <b>Ảnh tham chiếu</b>'+item(ref[project]??project)+btn('Chọn nhân vật','go(8)')+btn('Thay ảnh mẫu','choosePics()'),'<b>Thiết lập lời thoại</b>'+voices()+check('Khớp nhịp nói với cảnh')+check('Giữ nguyên sản phẩm'),'<b>Xuất video</b>'+pick('Khung hình',['9:16 · 1080 × 1920','1:1 · 1080 × 1080'])+check('Ghép các cảnh đã duyệt')+check('Thêm phụ đề')];
- $('view').innerHTML+='<div class="row space" style="overflow:auto;padding:2px">'+tabs+'</div><div class="split space"><div class="stack"><div class="box stack">'+item(project)+'<small>Thư mục kết quả</small><b>MinMin / Final / VD-'+(101+project)+'</b>'+provider()+'</div><div class="stack box">'+track(['1. Gốc','2. Ảnh','3. Lời','4. Xuất'],step,'step')+settings[step]+btn(step===3?'Chuyển sang render':'Tiếp tục',step===3?'chosen=new Set([project]);king=false;dark=false;go(2)':'step++;draw()','primary',12)+'</div></div><div class="stack"><div class="box stack"><div class="line"><b>Dòng thời gian</b><small>'+s.filter(Boolean).length+'/3 cảnh đã duyệt</small></div><div class="track">'+s.map((v,i)=>btn('Cảnh '+(i+1)+' · '+(times[i+1]-times[i])+'s','jump('+i+')',i===focusScene?'on':v?'ok':'')).join('')+'</div></div>'+s.map((v,i)=>'<article class="box" id="scene'+i+'" style="scroll-margin:85px;'+(focusScene===i?'border-color:var(--blue)':'')+'"><div class="line"><div class="row"><h3>Cảnh 0'+(i+1)+'</h3><small>00:'+String(times[i]).padStart(2,0)+' → 00:'+String(times[i+1]).padStart(2,0)+'</small></div><span class="tag '+(v?'ok':'')+'">'+(v?'✓ Đã duyệt':'Chờ duyệt')+'</span></div><div class="scene">'+['Video gốc','Ảnh thay vào','Kết quả mẫu'].map((x,j)=>'<div><small>'+x+'</small>'+photo(j?(ref[project]??project):(project+6)%12,'photo',i)+'</div>').join('')+'<div class="stack"><small>Lời thoại · '+account+'</small><textarea aria-label="Lời cảnh '+i+'" oninput="editLine('+i+',this.value)">'+esc(text[key+i]??['Mình thử phối bộ này đi chơi nhé.','Nhìn gần một chút, đây là phần cổ và đường viền tay áo.','Chị thích màu nào nhất?'][i])+'</textarea><div class="line">'+btn('Xem lớn','enlarge('+i+')','ghost')+btn(v?'Bỏ duyệt':'Duyệt cảnh','approve('+i+')',v?'':'primary')+'</div></div></div></article>').join('')+'</div></div>';
+ $('view').innerHTML+='<div class="row space" style="overflow:auto;padding:2px">'+tabs+btn('Đổi tên tab','renameTab(project)','ghost')+'</div><div class="split space"><div class="stack"><div class="box stack">'+item(project)+'<small>Thư mục kết quả</small><b>MinMin / Final / VD-'+(101+project)+'</b><small>Tệp trung gian</small><b>MinMin / Clips / VD-'+(101+project)+'</b><small>'+voiceInfo(project)+'</small>'+provider()+'</div><div class="stack box">'+track(['1. Gốc','2. Ảnh','3. Lời','4. Xuất'],step,'step')+settings[step]+btn(step===3?'Chuyển sang render':'Tiếp tục',step===3?'if(states[project].every(Boolean)){chosen.clear();chosen.add(project);king=false;dark=false;go(2)}else review()':'step++;draw()','primary',12)+'</div></div><div class="stack"><div class="box stack"><div class="line"><b>Dòng thời gian</b>'+btn('Chỉnh điểm cắt','editCuts()')+'<small>'+s.filter(Boolean).length+'/3 cảnh đã duyệt</small></div><div class="track">'+s.map((v,i)=>btn('Cảnh '+(i+1)+' · '+(times[i+1]-times[i])+'s','jump('+i+')',i===focusScene?'on':v?'ok':'')).join('')+'</div></div>'+s.map((v,i)=>'<article class="box" id="scene'+i+'" style="scroll-margin:85px;'+(focusScene===i?'border-color:var(--blue)':'')+'"><div class="line"><div class="row"><h3>Cảnh 0'+(i+1)+'</h3><small>00:'+String(times[i]).padStart(2,0)+' → 00:'+String(times[i+1]).padStart(2,0)+'</small></div><span class="tag '+(v?'ok':'')+'">'+(v?'✓ Đã duyệt':'Chờ duyệt')+'</span></div><div class="scene">'+['Video gốc','Ảnh thay vào','Kết quả mẫu'].map((x,j)=>'<div><small>'+x+'</small>'+photo(j?(ref[project]??project):(project+6)%12,'photo',i)+'</div>').join('')+'<div class="stack"><small>'+esc(speakers[key+i]||'A · Người giới thiệu')+' · '+account+'</small><textarea aria-label="Lời cảnh '+i+'" oninput="editLine('+i+',this.value)">'+esc(text[key+i]??['Mình thử phối bộ này đi chơi nhé.','Nhìn gần một chút, đây là phần cổ và đường viền tay áo.','Chị thích màu nào nhất?'][i])+'</textarea><div class="line">'+btn('Ảnh','enlarge('+i+')','ghost')+btn('Chi tiết','details('+i+')','ghost')+btn(v?'Bỏ duyệt':'Duyệt cảnh','approve('+i+')',v?'':'primary')+'</div></div></div></article>').join('')+'</div></div>';
  footer('<b>'+account+'</b><span class="sub">Chế độ xem thử · Không trừ credit</span><div class="grow"></div>'+btn('Kiểm tra 3 cảnh','review()','primary',14))
 }
-function editLine(i,t){text[project+'-'+i]=t;states[project][i]=false;let el=$('scene'+i);el.querySelector('.tag').textContent='Đã sửa · Chờ duyệt';el.querySelector('.tag').className='tag';el.querySelector('button:last-child').textContent='Duyệt cảnh';document.querySelector('.split>.stack:last-child .line small').textContent=states[project].filter(Boolean).length+'/3 cảnh đã duyệt'}
-function approve(i){if(text[project+'-'+i]?.trim()==='')return notice('Cảnh đang thiếu lời thoại.');states[project][i]=!states[project][i];focusScene=i;draw()}
+function editLine(i,t){text[project+'-'+i]=t;states[project][i]=false;let el=$('scene'+i);el.querySelector('.tag').textContent='Đã sửa · Chờ duyệt';el.querySelector('.tag').className='tag';el.querySelector('.scene .line button:last-child').textContent='Duyệt cảnh';document.querySelector('.split>.stack:last-child .line small').textContent=states[project].filter(Boolean).length+'/3 cảnh đã duyệt'}
+function approve(i){if(speakers[project+'-'+i]!=='Không lời'&&text[project+'-'+i]?.trim()==='')return notice('Cảnh đang thiếu lời thoại.');states[project][i]=!states[project][i];focusScene=i;draw()}
 function jump(i){focusScene=i;draw();$('scene'+i).scrollIntoView({behavior:'smooth'})}
 function enlarge(i){pop('Cảnh '+(i+1)+' · Ảnh minh họa','<div style="height:58vh">'+photo(ref[project]??project,'photo',i)+'</div>')}
 function review(){let i=states[project].indexOf(false);if(i>=0){jump(i);return notice('Cảnh '+(i+1)+' cần duyệt lại.')}step=3;draw();scrollTo(0,0)}
-function render(){
- heading('Lồng tiếng, phụ đề và khung hình cho cả danh sách.',track(['Tự động','Bán tự động'],mode,'mode'))
- $('view').innerHTML+='<div class="split space"><div class="box stack"><div class="line"><h2>Video nguồn</h2>'+btn('Chọn','go(1)','',11)+'</div>'+([...chosen].map(i=>item(i,btn('×','chosen.delete('+i+');draw()','ghost'))).join('')||'Chưa chọn video')+'</div><div class="stack"><div class="box stack"><h2>Lồng tiếng & phụ đề</h2><div class="cols">'+pick('Ngôn ngữ',['Tiếng Việt','Tiếng Anh','Tiếng Thái'])+voices()+provider()+'</div>'+check('Tạo phụ đề theo lời đọc')+check('Duyệt bản nháp trước khi xuất',!!mode)+'</div><div class="box stack"><h2>Đầu ra</h2><div class="cols">'+pick('Tỉ lệ',['9:16 · Reels','1:1 · Feed','16:9 · YouTube'])+pick('Độ phân giải',['1080p','720p','2160p'])+pick('Danh mục',['Thời trang nữ','Gia dụng','Làm đẹp'])+'</div>'+check('Tách thư mục theo kênh')+'</div><div class="box stack"><h2>Hàng đợi mẫu</h2>'+(jobs.length?jobs.map(i=>item(i,'<span class="tag ok">Đã xuất mẫu</span>')).join('')+btn('Chọn kênh đăng','pub=0;go(3)'): 'Chưa có tác vụ trong phiên này.')+'</div></div></div>'
- footer('<b>'+chosen.size+' video đã chọn</b><div class="grow"></div>'+btn('Mô phỏng render','simulate()','primary',2))
-}
-function simulate(){if(!chosen.size)return notice('Chọn video nguồn trước.');let pending=[...chosen].filter(i=>!done.has(i));if(!pending.length)return notice('Các video đã xuất được bỏ qua để tránh trùng.');jobs=pending;publishIds=new Set(jobs);jobs.forEach(i=>done.add(i));draw()}
 function table(head,rows){return '<div class="table"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
-let publishIds=new Set([2]),when='2026-12-31T19:30',subid='TET-01';
-function publish(){
- heading('Lên lịch theo kênh, video và mã theo dõi.',btn('Kết nối Chrome','go(6)','',6))
- $('view').innerHTML+='<div class="space">'+track(['1. Page & kênh','2. Video & lịch','3. Danh sách đăng'],pub,'pub')+'</div><div class="box space stack">'+[
- table(['Page / Kênh','Nền tảng','Hồ sơ','Trạng thái',''],channels.map((x,i)=>[x,sources[i],'Chrome 0'+(i+1),'<span class="tag ok">Sẵn sàng · mẫu</span>',btn(selectedChannels.has(i)?'✓ Đã chọn':'Chọn kênh','pickChannel('+i+')',selectedChannels.has(i)?'on':'')])),
- '<div class="cols">'+field('Giờ đầu · cách 30 phút / video','<input type="datetime-local" value="'+esc(when)+'" onchange="when=this.value">')+field('Sub-ID','<input value="'+esc(subid)+'" oninput="subid=this.value">')+pick('Bình luận',['Theo kênh','Không bình luận'])+'</div>'+[...done].map(i=>'<label class="row"><input type="checkbox" '+(publishIds.has(i)?'checked':'')+' onchange="this.checked?publishIds.add('+i+'):publishIds.delete('+i+')">'+item(i)+'</label>').join(''),
- table(['Page / kênh','Video','Giờ đăng','Sub-ID','Trạng thái'],[...drafts,...[[0,5,'29/12 · 20:30','TET-02'],[1,8,'29/12 · 18:00','HOA-03']]].map(([c,i,t,id],n)=>[channels[c],item(i),esc(t),esc(id),'<span class="tag '+(n<drafts.length?'':'ok')+'">'+(n<drafts.length?'Nháp':'Đã đăng mẫu')+'</span>']))
- ][pub]+'</div>'
- footer('<b>'+selectedChannels.size+' kênh đã chọn</b><div class="grow"></div>'+btn(['Chọn video','Tạo lịch nháp','Thêm lịch'][pub],'nextPub()','primary',12))
-}
-function pickChannel(i){selectedChannels.has(i)?selectedChannels.delete(i):selectedChannels.add(i);draw()}
-function nextPub(){if(!selectedChannels.size)return notice('Cần chọn kênh.');if(pub===1){if(!when||!publishIds.size||!subid.trim())return notice('Cần giờ đăng, Sub-ID và video.');for(let c of selectedChannels){let stamp=new Date(when);for(let i of publishIds){let time=stamp.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});if(!drafts.some(a=>a[0]===c&&a[1]===i&&a[2]===time))drafts.push([c,i,time,subid]);stamp.setMinutes(stamp.getMinutes()+30)}}}pub=(pub+1)%3;draw()}
 function panels(rows){return '<div class="cols space">'+rows.map(([x,y])=>'<div class="box"><small>'+x+'</small><div class="big">'+y+'</div></div>').join('')+'</div>'}
 function stats(){heading('7 ngày gần nhất · Số liệu minh họa');$('view').innerHTML+=panels(page===5?[['Hoa hồng dự kiến','2.480.000 ₫'],['Đã xác nhận','1.760.000 ₫'],['Đơn hàng','124']]:[['Lượt xem','184.200'],['Lượt nhấp','4.960'],['Đơn / lượt nhấp','2,50%']])+'<div class="box space">'+table(['Kênh','Sub-ID','Lượt nhấp','Đơn','Hoa hồng dự kiến'],channels.map((x,i)=>[x,['TET-01','TET-02','HOA-03'][i],'<b>'+[2400,1600,960][i]+'</b><div class="bar"><i style="width:'+ [100,67,40][i]+'%"></i></div>',[60,40,24][i],['1.200.000','800.000','480.000'][i]+' ₫']))+'</div>'}
-function providers(){heading('Chọn tài khoản mặc định trong bản mẫu. Không nhập mật khẩu hay API key.',btn('Thêm tài khoản mẫu','newAccount()','primary',11));$('view').innerHTML+='<div class="box space">'+table(['Nhà cung cấp','Tài khoản','Kết nối dự kiến','Trạng thái',''],accounts.map((x,i)=>[x.startsWith('Muse')?'Muse':'Google Flow',esc(x),x.startsWith('Muse')?'API dự án':'Hồ sơ Chrome','Chưa kết nối',btn(x===account?'✓ Mặc định':'Đặt mặc định','account=accounts['+i+'];draw()',x===account?'on':'')]))+'</div>'}
+function providers(){heading('Chọn tài khoản mặc định trong bản mẫu. Không nhập mật khẩu hay API key.',btn('Thêm tài khoản mẫu','newAccount()','primary',11));$('view').innerHTML+='<div class="box space">'+table(['Nhà cung cấp','Tài khoản','Kết nối dự kiến','Trạng thái',''],accounts.map((x,i)=>[x.startsWith('Muse')?'Muse':'Google Flow',esc(x),x.startsWith('Muse')?'API dự án':'Cổng MCP dự kiến','Chưa kết nối',btn(x===account?'✓ Mặc định':'Đặt mặc định','account=accounts['+i+'];draw()',x===account?'on':'')]))+'</div>'}
 function newAccount(){pop('Thêm tài khoản mẫu',pick('Dịch vụ',['Muse','Google Flow'])+btn('Thêm','addAccount()','primary'))}
 function addAccount(){let v=$('modal').querySelector('select').value;accounts.push(v+' 0'+(accounts.filter(x=>x.startsWith(v)).length+1));closePop();draw()}
-function extension(){heading('Ghép nối từng hồ sơ trình duyệt với ứng dụng Windows.');$('view').innerHTML+=panels([['01 · Chrome','Cài tiện ích'],['02 · Máy tính','Lấy mã ghép đôi'],['03 · Tiện ích','Xác nhận mã']])+'<div class="box space">'+table(['Hồ sơ mẫu','Kênh','Nền tảng','Kết nối thực'],channels.map((x,i)=>['Chrome 0'+(i+1),x,sources[i],'Chưa ghép đôi']))+'</div>'}
-function scan(){heading('Nguồn nội dung được phép sử dụng');$('view').innerHTML+='<div class="box space stack">'+field('Liên kết kênh hoặc video','<input placeholder="https://…">')+pick('Nền tảng',sources)+check('Theo dõi video mới',false)+btn('Xem kết quả mẫu','filter=0;src=query=\'\';go(1)','primary')+'</div>'}
-function characters(){heading('Ảnh tham chiếu trong phiên này');$('view').innerHTML+='<div class="grid space">'+[0,1,2,3,4,5].map(i=>'<article class="tile"><div class="pic">'+photo(i)+'</div><div class="stack info">'+btn('Dùng mẫu 0'+(i+1),'states[project]=[false,false,false];ref['+project+']='+i+';step=1;go(7)')+'</div></article>').join('')+'</div>'}
 const ref={};
 function form(sub,html){heading(sub);$('view').innerHTML+='<div class="box stack space">'+html+btn('Xem phạm vi thử','notice(\'Chỉ xem bố cục. Không chạy tác vụ, gửi dữ liệu hay đăng bài.\')','primary')+'</div>'}
 function auto(){form('Kịch bản tự động mẫu',pick('Kênh nguồn',channels)+check('Lọc video đã xử lý')+check('Render theo mẫu')+check('Chờ duyệt trước khi đăng'))}
 function motion(){form('Ghép chuyển động tham chiếu với nhân vật',item(project)+pick('Nhân vật',['Mẫu 01','Mẫu 02'])+provider())}
 function cut(){form('Cắt đoạn và tạo giọng đọc',item(project)+field('Độ dài đoạn (giây)','<input type="number" min="1" value="5">')+voices()+field('Nội dung đọc','<textarea></textarea>'))}
+
+const lessons=[["0","7:52","0","Quét nguồn","Nhập từ khóa, URL video hoặc kênh, giới hạn số lượng và sắp theo thời gian hoặc tương tác.","Bộ lọc mẫu","Trả đúng nguồn, kèm mã gốc và thời điểm lấy."],["4","41:29","13","Theo dõi kênh","Lưu kênh theo ngách, đếm mục mới, kiểm tra lại khi mở máy hoặc theo chu kỳ.","Cấu hình mẫu","Quét hai lần không tạo lại video cũ."],["3","18:15","0","Quét Facebook","Chọn hồ sơ, số video, lọc đã tải, sắp lượt xem và xem lịch sử quét.","Bộ lọc mẫu","Đối chiếu kết quả với Reels có quyền truy cập."],["3","18:55","0","Tải và giữ liên kết","Tách link video, bình luận gốc, link shop, link affiliate và Sub-ID. Xuất bảng cho lô.","Chưa tải thật","Kiểm tra lại mã sản phẩm sau chuyển link, tệp và dữ liệu xuất."],["4","10:38","1","Thư viện chung","Tìm theo tên, kênh, ngày và nguồn. Chọn phạm vi đang lọc, phân biệt đã tải với đã xuất.","Thao tác mẫu","Kiểm tra mục chọn ẩn khi đổi bộ lọc và tệp sau khi mở lại."],["0","11:51","15","Ghép sản phẩm","Chọn khung hình, tìm ứng viên, xếp hạng rồi đối chiếu đúng mã, màu và biến thể.","Ứng viên mẫu","Đo tỉ lệ chọn đúng trên lô đã biết đáp án. Không có kết quả thì chờ người duyệt."],["0","12:22","15","Ảnh bình luận","Mặc định ảnh đầu, mở bộ ảnh và chọn ảnh khác. Chỉ dùng ảnh được phép.","Chọn ảnh mẫu","Kiểm tra ảnh thực xuất hiện bên dưới đúng bài."],["0","13:18","15","So sánh kết quả","Xem độ phù hợp, giá, hoa hồng theo phần trăm và số tiền. Sửa lựa chọn nếu gợi ý sai.","Số liệu mẫu","Chưa biết công thức xếp hạng của app gốc. Xác minh với dữ liệu thật."],["2","1:22:01","15","Link theo tài khoản","Đổi link từ nguồn hoặc từ ảnh, tạo Sub-ID, cho phép tạm bỏ qua khi chưa khớp.","Mã giả lập","Link phải dẫn tới đúng hàng và thuộc đúng tài khoản."],["4","24:00","2","Giọng và ngôn ngữ","Chọn ngôn ngữ, giọng nam hoặc nữ, bản dịch và phụ đề. Chọn một hoặc nhiều đầu ra.","Cấu hình mẫu","Nghe thử giọng, so với tệp dịch, kiểm tra lỗi thiếu từ."],["0","37:29","2","Bán tự động","Mở bản dịch có mốc, sửa từng đoạn hoặc thay bản dịch trước khi xuất.","Sửa bản mẫu","Thử nhiều câu trùng thời gian và dòng cuối, kiểm tra kết quả SRT."],["4","25:05","2","Khung hình","Điều chỉnh tốc độ, cỡ khung, vùng cắt, lật, cắt đầu và cuối.","Cấu hình mẫu","Đo thời lượng, tỉ lệ và vùng an toàn trong MP4."],["4","25:41","2","Âm thanh","Cân riêng lời gốc, nền và lồng tiếng.","Cấu hình mẫu","Nghe lại tệp để phát hiện hai giọng chồng nhau hoặc vỡ tiếng."],["4","26:25","2","Nhận diện thương hiệu","Logo, chữ chạy, tự soạn tiêu đề, lấy phụ đề từ tiếng nói hoặc chữ trên hình.","Cấu hình mẫu","Đo vị trí, độ chính xác của chữ và duyệt tiêu đề."],["4","27:36","2","Mẫu xuất","Intro, outro, thư mục riêng, danh mục và mẫu tái sử dụng.","Lưu trong phiên","Kiểm tra tệp đầu ra từng kênh và lưu cấu hình qua lần khởi động."],["13","11:37","2","Hàng đợi","Chọn nhiều nguồn, tính đầu ra theo ngôn ngữ, kiểm tra từng việc trước khi xuất.","Mô phỏng","Thử lỗi một tệp, tạm dừng rồi tiếp tục đúng việc."],["3","12:11","10","Tài khoản","Quản lý nhiều tài khoản và giới hạn đồng thời. Dịch vụ mặc định do người dùng chọn.","Chưa kết nối","Kiểm tra tài khoản, quyền, hạn mức, không chuyển dịch vụ khi lỗi."],["5","13:22","7","Dự án nhiều tab","Chọn lô, đặt tên tab. Thư mục cuối và trung gian riêng. Đóng tab vẫn giữ thành phẩm.","Tab mẫu","Thử nhập hàng loạt, đổi tên, khôi phục, đọc bảng kết quả."],["5","14:01","8","Nhân vật","Lưu ngoại hình, tên, ghi chú, tủ đồ, gắn ảnh đại diện cho kênh.","Hồ sơ mẫu","Thử ghép hồ sơ và thêm trang phục, không ghi đè nhân vật cũ."],["5","15:39","8","Giọng nhân vật","Nghe thử, khóa giọng cho nhân vật, tách khỏi trang phục.","Chưa phát giọng","Kiểm nghiệm trên giọng được phép sử dụng."],["5","16:10","7","Phân cảnh","Lấy thoại, nhận diện người, tách cảnh, sửa lời, áp dụng ảnh vào lô đã chọn.","Cảnh có sẵn","Đo mốc và người nói trên video thật."],["2","21:40","7","Duyệt cảnh","Đối chiếu gốc, ảnh và kết quả. Sửa lời hoặc đổi ảnh phải duyệt lại.","Tương tác mẫu","Đúng người, đúng sản phẩm, khớp lời và liên tục giữa cảnh."],["3","20:44","7","Dựng và nối","Xem tiến độ từng cảnh, làm lại phần lỗi rồi ghép thành phẩm.","Chưa tạo clip","Xác nhận mã việc trước khi thử lại, không tiêu lượt cho cảnh đã đạt."],["3","13:13","6","Kết nối trình duyệt","App gốc dùng extension theo hồ sơ. MinMin dự kiến thêm Cổng Trình Duyệt AI qua ứng dụng Windows.","Thiết kế","Đọc hồ sơ qua MCP thật, chỉ trả hồ sơ vừa mượn."],["0","27:11","3","Chọn kênh","Chọn đúng hồ sơ và kênh, lọc video đã xuất chưa lập lịch.","Thao tác mẫu","Không gán kênh này sang hồ sơ khác khi mất kết nối."],["0","27:35","3","Thời gian","Chọn số bài mỗi ngày, khung giờ, khoảng nghỉ giữa Page và khoảng cấm qua đêm.","Tính trong mẫu","Kiểm tra lịch nhiều ngày, khung giờ trùng và Page hết chỗ."],["0","29:41","3","Nội dung","Duyệt tiêu đề, bình luận, ảnh và link riêng từng video.","Nháp","Chặn link sai, kiểm tra lại ảnh trước khi xác nhận."],["0","30:06","3","Xác nhận","Xem trước phân bổ. Chia đều video theo Page thay vì nhân số bài lên theo số kênh.","Tính trong mẫu","58 video và 4 Page cho 15, 15, 14, 14 bài. Không có 232 bài."],["3","29:15","3","Đăng đúng giờ","Đến giờ mới dùng đúng hồ sơ. Tách trạng thái bài và bình luận.","Chưa đăng thật","Cần mã bài trước khi gắn bình luận và mã bình luận trước khi xác nhận."],["5","53:50","3","Lịch quá giờ","Chỉ lập lại lịch chưa đăng sau khi đối chiếu bài lưu trên nền tảng.","Chưa đối soát","Mất điện lúc gửi phải chờ xác minh, không đăng lại ngay."],["5","28:28","5","Theo dõi hoa hồng","Đối chiếu Sub-ID, sản phẩm, click, đơn, dự kiến và xác nhận.","Dữ liệu mẫu","Đối soát từng đơn, loại hủy và hoàn trước khi tính thu nhập."],["0","50:20","9","Automation và trợ lý","Thiết lập kịch bản, điểm dừng và việc cần người duyệt. Chưa thấy đầy đủ màn hình con.","Thiếu chi tiết","Phải có nhật ký, người duyệt và cơ chế dừng thật."],["1","4:26","18","AutoAff bổ sung","Từ link sản phẩm, nhập nội dung hoặc chọn công thức để chuẩn bị video.","Ngoài hai app chính","Cần tách quy trình này khỏi dựng lại video."],["11","1:59","18","AutoMuse bổ sung","Chọn nhân vật, bối cảnh, số cảnh và thời lượng.","Ngoài hai app chính","Không áp hạn mức của buổi demo lên Muse thật."],["12","33:13","18","AutoFlow bổ sung","Xếp hàng, thêm ảnh tham chiếu và kiểm tra ảnh đã gắn trước khi gửi.","Ngoài hai app chính","Cần thử độc lập việc gắn đủ ảnh trong ô lệnh."]],ids=["dMWh0exiM7g","K-mPpyZ-hWg","XaD3NyuOQXY","WOBAl2l9GzE","-w_AM7QCvV8","cHmYpxz4JXs","gEodkjwaUpc","-2suQS2X1fA","BHmpgjAYWCI","kMqM_rCB2BE","DQIm__OXLRw","BzN7jHdzvx8","rwFaMxMiaYE","x_yqF9OJDNs"];
+const tag=(s,ok=false)=>`<span class="tag ${ok?'ok':''}">${esc(s)}</span>`,panel=(s)=>`<div class="box stack space">${s}</div>`,row=(...s)=>`<div class="row wrap">${s.join('')}</div>`,cols=(...s)=>`<div class="cols">${s.join('')}</div>`,add=h=>$('view').insertAdjacentHTML('beforeend',h),money=x=>x.toLocaleString('vi-VN')+' ₫'
+let compare=0,feed=0,ord=0,scanCount=12,watched=new Set([0,1]),linkId=0,links={},skip=new Set(),portTab=0,range=0,channelFilter=0
+const sample=(i)=>({choice:0,frame:0,img:0,ok:false,code:`VD${101+i}`,custom:''})
+function lookup(i){return links[i]??=sample(i)}
+function setLink(i){linkId=i;go(15)}
+function scan(){
+ heading('Chỉ minh họa trên dữ liệu có sẵn. Không tải nội dung từ nền tảng.',btn('Theo dõi kênh','go(13)','',1))
+ add(panel(track(['Từ khóa','Link video','Link kênh'],feed,'feed')+row(`<input class="grow" aria-label="Nguồn quét" placeholder="${['Nhập từ khóa…','Mỗi lần một URL video','Dán đường dẫn kênh…'][feed]}">`,`<select aria-label="Nền tảng">${options(['Douyin','Facebook','YouTube','TikTok'])}</select>`,btn('Quét thử dữ liệu mẫu','scanList()','primary',0))+row(field('Số video',`<input type="number" min="1" max="12" value="${scanCount}" onchange="scanCount=Math.min(12,Math.max(1,+this.value||1));scanList()">`),pick('Sắp theo',['Mới nhất','Lượt xem cao','Tương tác cao'],'ord=this.selectedIndex;scanList()'),tag('12 bản ghi minh họa'))))
+ add('<div class="box space" id="scanList"></div>');scanList()
+ footer(`<b>${chosen.size} video đã chọn</b><div class="grow"></div>`+btn('Thư viện','go(1)')+btn('Tìm link Affiliate','setLink([...chosen][0]??0)','primary'))
+}
+function scanList(){
+ const data=titles.map((x,i)=>[i,(8291*i+23467)%63001,(71*i+391)%490]).sort((a,b)=>ord?b[ord]-a[ord]:a[0]-b[0]).slice(0,scanCount)
+ $('scanList').innerHTML=table(['Chọn','Video','Lượt xem','Tương tác','Trạng thái','Link sản phẩm'],data.map(([i,v,r])=>[`<input type="checkbox" aria-label="Chọn ${i+1}" ${chosen.has(i)?'checked':''} onchange="this.checked?chosen.add(${i}):chosen.delete(${i});$('foot').firstChild.textContent=chosen.size+' video đã chọn'">`,item(i),v.toLocaleString('vi-VN'),r,tag(done.has(i)?'Đã xuất':'Đã tải',done.has(i)),btn(lookup(i).ok?'Đã duyệt':'Đối chiếu',`setLink(${i})`)]))
+}
+function watchList(){
+ heading('Thiết lập theo dõi nguồn mới trong phiên mẫu.',btn('Quét nguồn','go(0)','primary',0))
+ add(panel(row(pick('Chu kỳ kiểm tra',['Khi mở app','15 phút','30 phút','Mỗi giờ']),check('Chỉ nhận video mới'))+table(['Kênh','Nguồn','Video mới','Theo dõi',''],channels.map((x,i)=>[x,['Douyin','Facebook','TikTok'][i],watched.has(i)?[3,6,2][i]:'—',btn(watched.has(i)?'Đang theo dõi':'Theo dõi',`watched.has(${i})?watched.delete(${i}):watched.add(${i});draw()`,watched.has(i)?'ok':''),btn('Mở thư viện',`query=channels[${i}];filter=0;src='';go(1)`)]))))
+}
+function matchShop(){
+ const i=linkId,p=lookup(i),candidates=[i,(i+6)%12,(i+2)%12]
+ heading('Đối chiếu video và sản phẩm trước khi tạo bình luận. Toàn bộ giá, mã và điểm đều giả lập.',btn('Thư viện','go(1)','',1))
+ add(`<div class="space line">${row(`<select aria-label="Video đối chiếu" onchange="setLink(this.selectedIndex)">${options(titles,titles[i])}</select>`,tag(`${Object.values(links).filter(a=>a.ok).length} đã duyệt`,true),tag(`${skip.size} bỏ qua`))}${btn('Chuyển video tiếp','setLink((linkId+1)%12)','',12)}</div>`)
+ const cards=candidates.map((j,k)=>`<article class="candidate ${p.choice===k?'sel':''}">${photo(j,'thumb')}<div class="grow"><b>${titles[j]}</b>　${tag([96,78,61][k]+' điểm',k===0)}<p>${money([219000,259000,199000][k])}　·　Hoa hồng ${[8,9,6][k]}%　·　${money([17520,23310,11940][k])}</p><small>SP-${j+101}　·　Ảnh và dữ liệu mẫu</small></div>${btn(p.choice===k?'✓ Đã chọn':'Chọn',`Object.assign(lookup(linkId),{choice:${k},img:0,ok:false,custom:''});draw()`,p.choice===k?'on':'')}</article>`).join('')
+ add(`<div class="space paired"><div class="box stack"><h2>Khung hình nguồn</h2><div class="hero">${photo(i,'photo',p.frame)}</div>${row(...['Đầu','Giữa','Cuối'].map((x,j)=>btn(x,`lookup(linkId).frame=${j};lookup(linkId).ok=false;draw()`,p.frame===j?'on':'')))}<small>Ba vị trí cắt ảnh minh họa. Bản này chưa trích khung hình từ clip.</small>${btn('Xem ảnh bình luận','showCommentPicker()')}</div><div class="stack"><div class="box stack"><div class="line"><h2>Sản phẩm Shopee tìm được</h2>${tag('3 ví dụ')}</div>${cards}</div><div class="box stack">${cols(field('Hoặc dán link thủ công',`<input id="custom" type="url" value="${esc(p.custom)}" placeholder="https://shopee.vn/…" oninput="lookup(linkId).custom=this.value;invalidateLink()">`),field('Sub-ID gốc',`<input id="sid" value="${esc(p.code)}" maxlength="32" oninput="lookup(linkId).code=this.value;invalidateLink()">`),pick('Ảnh bình luận',['Ảnh 1','Ảnh 2','Ảnh 3'],'lookup(linkId).img=this.selectedIndex;lookup(linkId).ok=false;draw()','Ảnh '+(p.img+1)))}<div id="linkstate">${p.ok?tag('Đã duyệt mẫu · '+p.code,true):tag(skip.has(i)?'Bỏ qua':'Chưa duyệt')}</div></div></div></div>`)
+ footer((returnPage===3?btn('Về kế hoạch','returnPage=0;go(3)'):'')+'<span class="sub">Không tạo link thật</span><div class="grow"></div>'+btn('Bỏ qua','skip.add(linkId);lookup(linkId).ok=false;draw()')+btn('Duyệt sản phẩm mẫu','approveLink()','primary',14)+btn('Sang render','chosen.add(linkId);go(2)'))
+}
+function invalidateLink(){lookup(linkId).ok=false;$('linkstate').innerHTML=tag('Đã sửa · Chưa duyệt')}
+function approveLink(){
+ let p=lookup(linkId);if(!/^[a-z0-9_-]+$/i.test(p.code))return notice('Nhập mã gồm chữ không dấu, số, gạch dưới hoặc gạch ngang.')
+ if(p.custom&&!/^https:\/\/([a-z0-9-]+\.)*(shopee\.vn|shopee\.ee)\/\S+$/i.test(p.custom))return notice('Kiểm tra lại địa chỉ sản phẩm Shopee.')
+ p.ok=true;skip.delete(linkId);draw()
+}
+function extension(){
+ heading('Bản HTML chỉ trình bày cách kết nối. Chưa có phiên MCP đang chạy trong MinMin.',btn('Tài khoản AI','go(10)','',10))
+ add('<div class="space">'+track(['Cổng Trình Duyệt AI · MCP','Tiện ích Chrome'],portTab,'portTab')+'</div>')
+ if(portTab){add(panel(cols('<b>1 · Cài tiện ích theo hồ sơ</b>','<b>2 · Ghép mã từ ứng dụng Windows</b>','<b>3 · Kiểm tra kênh và phiên bản</b>')+table(['Hồ sơ mẫu','Nền tảng','Kênh','Trạng thái'],channels.map((x,i)=>['Chrome 0'+(i+1),sources[i],x,'Chưa ghép đôi']))));return}
+ add(panel(`<div class="line"><h2>Cổng Trình Duyệt AI</h2>${tag('Chưa kết nối')}</div><p>Ứng dụng Windows dự kiến gọi MCP trên máy. Cổng từ chối yêu cầu từ trang web. MinMin cần quyền riêng cho từng hồ sơ.</p>`+cols('<div class="inset"><b>1　Kiểm tra cổng</b><p>Đọc danh sách hồ sơ được cấp quyền. Danh sách lưu đệm chưa chứng minh đang kết nối.</p></div>','<div class="inset"><b>2　Mượn hồ sơ</b><p>Kiểm tra đúng tài khoản, Page và thư mục tệp. Nếu đang bận thì chờ.</p></div>','<div class="inset"><b>3　Đối chiếu và trả</b><p>Đọc kết quả, lưu mã tác vụ và trả đúng phiên đã mở. Dừng nếu mất phản hồi.</p></div>')))
+ add(panel('<h2>Phân công dự kiến</h2>'+table(['Nhiệm vụ','Kết nối','Điểm kiểm tra'],[['Ảnh Google Flow','Hồ sơ MCP','Đủ ảnh đã gắn vào ô lệnh, đúng thứ tự'],['Video Muse','API dự án','Đúng tài khoản, hạn mức, mã công việc'],['Liên kết Shopee','Hồ sơ MCP','Đúng sản phẩm, tài khoản và Sub-ID'],['Facebook / YouTube','Hồ sơ MCP','Đúng kênh, mã bài và trạng thái bình luận']])+'<small>Nút DỪNG HẾT thuộc Cổng. Hàng đợi API Muse cần lệnh dừng riêng. Tác vụ đã được dịch vụ nhận phải đối soát trước khi chạy lại.</small>'))
+}
+function evidence(){
+ heading('Đối chiếu theo video của Linh Tool AI và ảnh Zoom. Nhấn mốc thời gian để mở nguồn trên YouTube.')
+ add(panel('<p><b>35 hạng mục</b>　·　Cột cuối là điều cần kiểm tra khi triển khai. Các nút trong bản duyệt không gửi lệnh ra ngoài.</p>'+table(['Mốc','Màn hình','Thao tác','Bản mẫu','Cần kiểm tra'],lessons.map(([v,t,p,n,d,s,a])=>[`<a target="_blank" rel="noreferrer" href="https://www.youtube.com/watch?v=${ids[v]}&t=${t.split(':').reduce((z,y)=>60*z+Number(y),0)}s">${t} ↗</a>`,btn(n,`king=${p==7||p==8};dark=king;go(${p})`,'ghost'),d,s,a]))))
+}
+function assistantUI(){form('Gợi ý bố cục. Chưa có đủ dữ liệu để xác minh cách hoạt động của trợ lý gốc.',pick('Công việc',['Dịch tiêu đề','Soát lời thoại','Đề xuất nội dung bình luận'])+field('Yêu cầu','<textarea placeholder="Yêu cầu cho bản nháp"></textarea>'))}
+function settings(){heading('Cỡ giao diện thay đổi trong phiên duyệt. Các thiết lập xử lý khác là ví dụ.');add(panel(field('Cỡ giao diện',`<select onchange="document.documentElement.style.zoom=this.value+'%'">${options(['90','100','110','125','150'],String(parseInt(document.documentElement.style.zoom)||100))}</select>`)+pick('Giới hạn luồng mẫu',['1','2','4','8'])+check('Chờ duyệt trước khi đăng')+btn('Xem hướng dẫn theo từng mốc','go(19)')))}
+function productUI(){form('Tham khảo AutoAff / AutoMuse / AutoFlow. Tách riêng với dựng lại video.',field('Một link sản phẩm mỗi dòng','<textarea placeholder="Chỉ dùng dữ liệu minh họa"></textarea>')+check('Bỏ qua sản phẩm đã thêm')+cols(pick('Nhân vật',['Theo thư viện','Không có người dẫn']),pick('Nội dung',['Tự nhập','Theo công thức']),pick('Số cảnh',['1','2','3','4','5','6']))+field('Bối cảnh','<textarea></textarea>'))}
+let pub=0,planStep=-1,publishIds=new Set([...done]),planDate='2026-12-31',hours=['06:00','11:30','18:30','20:00','22:00'],quiet=true,off='23:00',on='06:00',delay=10,notes={},previewQueue=[],queueStatus=0,dup=0
+const note=i=>notes[i]??={name:titles[i],body:'Xem sản phẩm tại đây {link}',pin:true,photo:true,comment:true},minutes=s=>Number(s.slice(0,2))*60+Number(s.slice(3)),pad=n=>String(n).padStart(2,'0')
+function distribute(items,dest,slots,start,gap,rest,existing){
+ if(!dest.length||!items.length||!slots.length||!start||!Number.isInteger(gap)||gap<0||gap>180)throw Error('Kiểm tra danh sách kênh, video, ngày và khoảng cách giữa Page (0–180 phút).')
+ if(!slots.every(t=>/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(t))||new Set(slots).size!==slots.length)throw Error('Các giờ đăng phải hợp lệ và khác nhau.')
+ if(rest&&(!rest[0]||!rest[1]||rest[0]===rest[1]))throw Error('Cần chọn hai mốc khác nhau cho giờ nghỉ.')
+ const startMs=Date.parse(start+'T00:00:00Z')
+ const blocked=m=>{if(!rest)return false;const [a,b]=rest.map(minutes);return a<b?m>=a&&m<b:m>=a||m<b}
+ const used=new Set(existing.map(r=>r.c+'/'+r.day+'/'+r.time)),seen=new Set(existing.map(r=>r.i)),out=[]
+ const byPage=dest.map((c,j)=>({c,slots:slots.map(t=>minutes(t)+j*gap).filter(m=>m<1440&&!blocked(m)).sort((a,b)=>a-b),cursor:0}))
+ if(byPage.some(p=>!p.slots.length))throw Error('Có kênh không còn giờ hợp lệ sau khi tính thời gian nghỉ. Hãy điều chỉnh.')
+ for(const i of new Set(items)){
+  if(seen.has(i))continue
+  const p=byPage[out.length%dest.length]
+  for(;;){
+   const offset=Math.floor(p.cursor/p.slots.length),m=p.slots[p.cursor++%p.slots.length]
+   const day=new Date(startMs+86400000*offset).toISOString().slice(0,10),time=pad(Math.floor(m/60))+':'+pad(m%60),token=p.c+'/'+day+'/'+time
+   if(used.has(token))continue
+   used.add(token);seen.add(i);out.push({i,c:p.c,day,time});break
+  }
+ }
+ return out
+}
+function publish(){
+ heading('Lịch theo giờ Việt Nam · Mỗi video được chia cho một kênh trong lô.',btn('Thử chia 58 video','demoBatch()')+btn('Hồ sơ trình duyệt','go(6)','',6))
+ if(planStep!==-1){planner();return}
+ add('<div class="space">'+track(['1. Page & kênh · '+selectedChannels.size,'2. Quản lý video · '+publishIds.size,'3. Danh sách đăng · '+drafts.length],pub,'pub')+'</div>')
+ if(pub===0){
+ const show=channels.map((x,i)=>i).filter(i=>!channelFilter||i===channelFilter-1)
+ add(panel(row(`<select aria-label="Nền tảng" onchange="channelFilter=this.selectedIndex;draw()">${options(['Tất cả nền tảng',...sources],sources[channelFilter-1])}</select>`,btn('Chọn hết đang hiện',`[${show}].forEach(i=>selectedChannels.add(i));draw()`),btn('Bỏ chọn đang hiện',`[${show}].forEach(i=>selectedChannels.delete(i));draw()`),check('Tự quét lại mỗi ngày',false))+table(['Page / Kênh','Nền tảng','Hồ sơ mẫu','Kiểm duyệt',''],show.map(i=>[channels[i],sources[i],'Chrome 0'+(i+1),'Chưa kiểm tra',btn(selectedChannels.has(i)?'✓ Đã chọn':'Chọn kênh',`selectedChannels.has(${i})?selectedChannels.delete(${i}):selectedChannels.add(${i});draw()`,selectedChannels.has(i)?'on':'')]))))
+ }else if(pub===1){
+ const available=[...done].filter(i=>!drafts.some(d=>d.i===i))
+ add(panel(row(tag(`${available.length} chưa lên lịch`),btn('Chọn tất cả',`publishIds=new Set([${available}]);draw()`),btn('Bỏ chọn','publishIds.clear();draw()'))+table(['Chọn','Thành phẩm','Sản phẩm','Sub-ID',''],available.map(i=>[`<input type="checkbox" aria-label="Chọn ${i+1}" ${publishIds.has(i)?'checked':''} onchange="this.checked?publishIds.add(${i}):publishIds.delete(${i});draw()">`,item(i),tag(lookup(i).ok?'Đã duyệt mẫu':skip.has(i)?'Bỏ qua':'Chờ duyệt',lookup(i).ok),esc(lookup(i).code),btn('Đối chiếu',`returnPage=3;setLink(${i})`)]))))
+ }else{
+ add(panel(`<div class="line"><h2>Danh sách đăng bài</h2>${tag('Chưa gửi bài thật')}</div>`+(drafts.length?table(['Page / Kênh','Ngày · giờ','Tiêu đề','Sub-ID','Bình luận','Trạng thái',''],drafts.map((d,n)=>[channels[d.c],d.day+' · '+d.time,esc(d.name),esc(d.sid),d.comment?`<details><summary>${d.pin?'Ghim · ':''}${d.photo?'Kèm ảnh':'Chỉ chữ'}</summary>${d.photo?photo(d.img,'thumb',d.pos):''}${esc(d.body)}</details>`:'Tắt',tag('Nháp'),btn('Gỡ nháp',`publishIds.add(drafts[${n}].i);drafts.splice(${n},1);draw()`)])):'Chưa có lịch nháp. Chọn kênh và thành phẩm để bắt đầu.')+'<small>Khi triển khai cần thêm trạng thái chờ, đã đăng, quá giờ, lỗi, bỏ qua, link bài và kết quả bình luận độc lập.</small>'))
+ }
+ footer(`<b>${selectedChannels.size} kênh · ${publishIds.size} video chọn</b><div class="grow"></div>`+btn(['Chọn video','Lập kế hoạch','Tạo lô khác'][pub],'stagePlan()','primary',12))
+}
+let returnPage=0
+function stagePlan(){
+ if(pub===2){pub=0;draw();return}
+ if(!selectedChannels.size){pub=0;draw();return notice('Chọn kênh trước.')}
+ if(pub===0){pub=1;draw();return}
+ if(!publishIds.size)return notice('Chọn ít nhất một thành phẩm.')
+ planStep=0;draw();scrollTo(0,0)
+}
+function planner(){
+ const ids=[...publishIds],dest=[...selectedChannels]
+ add(`<div class="space track">${['Nơi đăng','Thời gian','Nội dung','Xác nhận'].map((v,i)=>`<button ${i>planStep?'disabled':''} class="${i===planStep?'on':''}" onclick="planStep=${i};draw()">${i+1}. ${v}</button>`).join('')}</div>`)
+ if(planStep===0)add(panel('<h2>Phân bổ đều theo kênh</h2>'+table(['Kênh đã chọn','Nền tảng','Số video trong lô'],dest.map((c,j)=>[channels[c],sources[c],ids.filter((i,n)=>n%dest.length===j).length]))+'<p>Một video xuất hiện một lần. Quay lại danh sách Page nếu cần đổi kênh.</p>'))
+ if(planStep===1)add(panel('<h2>Đăng theo giờ, kèm bình luận</h2>'+cols(field('Ngày bắt đầu',`<input type="date" value="${planDate}" onchange="planDate=this.value">`),pick('Bài / Page / ngày tối đa',Array.from({length:10},(_,j)=>String(j+1)),'resizeHours(+this.value)',String(hours.length)),field('Lệch giữa hai Page (phút)',`<input type="number" value="${delay}" min="0" max="180" onchange="delay=+this.value">`))+row(...hours.map((x,i)=>field('Bài '+(i+1),`<input aria-label="Bài ${i+1}" type="time" value="${x}" onchange="hours[${i}]=this.value">`)))+row(`<label class="row"><input type="checkbox" ${quiet?'checked':''} onchange="quiet=this.checked;draw()">Không đăng trong khoảng</label>`,quiet?`<input aria-label="Từ" type="time" value="${off}" onchange="off=this.value"> đến <input aria-label="Đến" type="time" value="${on}" onchange="on=this.value">`:'')+'<small>Khung giờ rơi vào giờ nghỉ sẽ được bỏ qua. Mẫu giới hạn 10 khung giờ, chưa thể hiện giới hạn của nền tảng.</small>'))
+ if(planStep===2)add(panel('<h2>Duyệt từng bài</h2><small>Ví dụ dùng mã giả lập. Tắt bình luận nếu chưa chọn đúng sản phẩm.</small>'+ids.map(i=>{
+ const d=note(i),p=lookup(i);return `<div class="candidate">${photo(i,'thumb')}<div class="grow stack">${field('Tiêu đề',`<input value="${esc(d.name)}" oninput="note(${i}).name=this.value">`)}${row(...[['comment','Bình luận'],['photo','Kèm ảnh'],['pin','Ghim nếu hỗ trợ']].map(([k,n])=>`<label class="row"><input type="checkbox" ${d[k]?'checked':''} onchange="note(${i}).${k}=this.checked;draw()">${n}</label>`))}${d.comment?field('Nội dung · {link} là vị trí chèn link',`<input value="${esc(d.body)}" oninput="note(${i}).body=this.value">`):''}</div><div class="stack">${tag(p.ok?'Đã duyệt mẫu':'Chờ duyệt',p.ok)}${btn('Chọn sản phẩm',`returnPage=3;setLink(${i})`)}</div></div>`}).join('')))
+ if(planStep===3)add(panel(`<h2>Xác nhận ${previewQueue.length} bài nháp</h2>`+table(['Kênh','Thời gian','Tiêu đề','Bình luận mẫu','Sub-ID'],previewQueue.map(x=>[channels[x.c],x.day+' · '+x.time,esc(x.name),x.comment?row(x.photo?photo(x.img,'thumb',x.pos):'',esc(x.body),x.pin?tag('Ghim'):''):'Tắt',esc(x.sid)]))+'<small>Chưa đăng, không gọi API và không gắn link thật.</small>'))
+ footer(btn('Hủy kế hoạch','planStep=-1;draw()')+'<div class="grow"></div>'+btn('Quay lại','planStep--;draw();scrollTo(0,0)')+btn(planStep===3?'Lưu lịch nháp':'Tiếp','advance()','primary',12))
+}
+function resizeHours(n){hours=Array.from({length:n},(_,i)=>hours[i]||pad((i+7)%24)+':15');draw()}
+function advance(){
+ try{
+ const queue=distribute([...publishIds],[...selectedChannels],hours,planDate,delay,quiet?[off,on]:null,drafts)
+ if(!queue.length)throw Error('Không có video mới để thêm.')
+ if(planStep>=2){
+ previewQueue=queue.map(({i,c,time,day})=>{
+ const d=note(i),p=lookup(i),sid=p.code+'-K'+(c+1)
+ if(!d.name.trim())throw Error('Chưa có tiêu đề cho '+titles[i])
+ if(d.comment&&(!p.ok||!d.body.includes('{link}')))throw Error('Kiểm tra sản phẩm và vị trí {link} cho '+titles[i]+'. Có thể tắt bình luận.')
+ return {...d,i,c,time,day,sid:d.comment?sid:'—',body:d.body.replaceAll('{link}','[Link mẫu '+sid+']'),img:[i,(i+6)%12,(i+2)%12][p.choice],pos:p.img}
+ })
+ }
+ if(planStep===3){drafts.push(...previewQueue);publishIds.clear();pub=2;planStep=-1}else planStep++
+ draw();scrollTo(0,0)
+ }catch(e){notice(e.message)}
+}
+const cfg={lang:['Tiếng Việt'],voice:'Nữ miền Bắc',source:'Nhận diện lời nói',ratio:'9:16',speed:'1.0',zoom:'100',cutA:'0',cutB:'0',original:'0',bed:'30',dub:'100',mirror:false,sub:true,logo:false,water:false,intro:false,outro:false,ai:true,category:'Thời trang nữ',split:false,folder:'Final',style:'Một giọng xuyên suốt'}
+let template=null,subtitle={},qRender=[],sourceSub=0
+function selectCfg(k,n,list){return pick(n,list,`cfg.${k}=this.value`,cfg[k])}
+function toggleCfg(k,n){return `<label class="row"><input type="checkbox" ${cfg[k]?'checked':''} onchange="cfg.${k}=this.checked">${n}</label>`}
+function num(k,n){return field(n,`<input type="number" min="0" value="${esc(cfg[k])}" onchange="cfg.${k}=this.value">`)}
+function chooseLang(lang,enable){cfg.lang=enable?[...cfg.lang,lang]:cfg.lang.filter(x=>x!==lang);draw()}
+function render(){
+ heading('Phụ đề, lồng tiếng và mẫu xuất. Chưa xử lý tệp thật.',track(['Tự động','Bán tự động'],mode,'mode'))
+ const pending=[...chosen].filter(i=>!done.has(i))
+ add(`<div class="split space"><div class="stack"><div class="box stack"><div class="line"><h2>1. Video nguồn</h2>${btn('Chọn','go(1)','primary',11)}</div>${toggleCfg('split','Thư mục riêng theo kênh')}${field('Thư mục mẫu',`<input value="${esc(cfg.folder)}" oninput="cfg.folder=this.value">`)}${[...chosen].map(i=>item(i,btn('×',`chosen.delete(${i});draw()`,'ghost'))).join('')||'Chưa chọn video'}<small>${chosen.size-pending.length} video đã xuất sẽ được bỏ qua.</small></div><div class="box stack"><h2>Danh sách render</h2>${qRender.map(x=>item(x.i,tag(x.lang))).join('')||'Chưa có tác vụ.'}${qRender.length?btn('Sang quản lý đăng','pub=0;planStep=-1;go(3)'):''}</div></div><div class="stack"><div class="box line"><b>Mẫu render</b>${row(template?btn('Áp dụng mẫu','Object.assign(cfg,structuredClone(template));draw()'):'',btn('Lưu mẫu trong phiên','template=structuredClone(cfg);draw()','',1))}</div><div class="box stack"><h2>2. Lồng tiếng & phụ đề</h2>${row(...['Tiếng Việt','Tiếng Anh','Tiếng Thái'].map(x=>`<label class="row"><input type="checkbox" value="${x}" ${cfg.lang.includes(x)?'checked':''} onchange="chooseLang(this.value,this.checked)">${x}</label>`))}${cols(selectCfg('source','Lấy nội dung từ',['Nhận diện lời nói','Đọc chữ trên hình']),selectCfg('style','Cách dùng giọng',['Một giọng xuyên suốt','Theo người nói']),selectCfg('voice','Giọng mẫu',['Nữ miền Bắc','Nữ miền Nam','Nam miền Bắc','Nam miền Nam']))}${row(toggleCfg('sub','Xuất phụ đề'),toggleCfg('ai','AI viết lại tiêu đề'),btn('Mở bản nháp phụ đề','openSubs()'))}${mode?'<p class="accent">Bán tự động · Duyệt lời từng video trước khi xuất mẫu.</p>':''}</div>
+ <div class="box stack"><h2>3. Hình ảnh & âm thanh</h2>${cols(selectCfg('ratio','Khung ra',['9:16','1:1','16:9','Giữ nguyên']),selectCfg('speed','Tốc độ',['0.9','1.0','1.1','1.2']),num('zoom','Phóng (%)'),num('cutA','Cắt đầu (giây)'),num('cutB','Cắt cuối (giây)'),toggleCfg('mirror','Lật gương'),num('original','Lời gốc (%)'),num('bed','Âm nền (%)'),num('dub','Lồng tiếng (%)'))}</div><div class="box stack"><h2>4. Danh mục và thương hiệu</h2>${row(selectCfg('category','Danh mục',['Thời trang nữ','Gia dụng','Làm đẹp','Phim']),toggleCfg('logo','Logo kênh'),toggleCfg('water','Chữ chạy'),toggleCfg('intro','Mở đầu'),toggleCfg('outro','Kết thúc'))}</div></div></div>`)
+ footer(`<b>${pending.length} nguồn mới × ${cfg.lang.length} ngôn ngữ = ${pending.length*cfg.lang.length} đầu ra mẫu</b><div class="grow"></div>`+btn('Mô phỏng render','simulate()','primary',2))
+}
+function openSubs(i=[...chosen].find(x=>!done.has(x)&&!subtitle[x]?.ok)??[...chosen][0]){
+ if(i===undefined)return notice('Chọn video trước.')
+ const d=subtitle[i]??={a:'Mình cùng xem mẫu này nhé.',b:'Chị thích màu nào?',ok:false}
+ pop('Bản nháp phụ đề',`<select onchange="openSubs(Number(this.value))">${[...chosen].map(j=>`<option value="${j}" ${j===i?'selected':''}>${titles[j]}</option>`).join('')}</select>`+field('00:00 → 00:05',`<textarea id="line1">${esc(d.a)}</textarea>`)+field('00:05 → 00:'+dur[i],`<textarea id="line2">${esc(d.b)}</textarea>`)+btn('Duyệt bản mẫu',`subtitle[${i}]={a:$('line1').value,b:$('line2').value,ok:true};closePop()`,'primary'))
+}
+function simulate(){
+ let todo=[...chosen].filter(i=>!done.has(i))
+ if(!todo.length||!cfg.lang.length)return notice('Chọn ít nhất một nguồn chưa xuất và một ngôn ngữ.')
+ if([cfg.cutA,cfg.cutB,cfg.zoom,cfg.original,cfg.bed,cfg.dub].some(x=>x===''||Number(x)<0)||!Number(cfg.zoom)||todo.some(i=>+cfg.cutA + +cfg.cutB>=dur[i]))return notice('Kiểm tra độ phóng, âm lượng và thời gian cắt.')
+ if(mode&&todo.some(i=>!subtitle[i]?.ok))return openSubs()
+ qRender=todo.flatMap(i=>cfg.lang.map(lang=>({i,lang})))
+ todo.forEach(i=>done.add(i));publishIds=new Set(todo);draw()
+}
+const people=titles.slice(0,6).map((_,i)=>({name:'Nhân vật 0'+(i+1),outfit:i,notes:'',voice:'Theo nguồn',lock:false}))
+let actor=0
+function characters(){
+ const p=people[actor]
+ heading('Ngoại hình, giọng, ghi chú và tủ đồ theo nhân vật. Ảnh minh họa không được gửi đi.')
+ add(`<div class="split space"><div class="box stack">${people.map((v,i)=>btn(esc(v.name),`actor=${i};draw()`,i===actor?'on':'')).join('')}</div><div class="box stack">${cols(field('Tên nhân vật',`<input value="${esc(p.name)}" onchange="people[actor].name=this.value||'Nhân vật';draw()">`),pick('Giọng mẫu',['Theo nguồn','Nữ miền Bắc','Nữ miền Nam','Nam miền Nam'],'people[actor].voice=this.value',p.voice),`<label class="row"><input type="checkbox" ${p.lock?'checked':''} onchange="people[actor].lock=this.checked">Khóa giọng mẫu</label>`)}${field('Ghi chú',`<textarea oninput="people[actor].notes=this.value">${esc(p.notes)}</textarea>`)}<h2>Tủ đồ · Chọn ảnh tham chiếu</h2><div class="cols">${[actor,actor+6,(actor+2)%6].map(i=>`<button class="stack ${p.outfit===i?'on':''}" onclick="people[actor].outfit=${i};draw()"><div class="pic">${photo(i)}</div>${p.outfit===i?'Đang chọn':titles[i]}</button>`).join('')}</div>${row(btn('Dùng cho video này','useRef(false)','primary'),btn('Áp dụng cho lô đã chọn','useRef(true)'))}</div></div>`)
+}
+function useRef(all){let group=all?[...chosen]:[project];if(!group.length)return notice('Chưa chọn lô.');for(let i of group){states[i]=[false,false,false];ref[i]=people[actor].outfit;roleOf[i]={...people[actor]}}project=group[0];step=1;go(7)}
+let tabNames={},speakers={}
+function renameTab(i){pop('Đổi tên tab',`<input maxlength="32" id="tabName" value="${esc(tabNames[i]||titles[i])}">`+btn('Lưu tên',`tabNames[${i}]=$('tabName').value.trim();closePop();draw()`,'primary'))}
+function details(i){const key=project+'-'+i;pop('Chi tiết cảnh '+(i+1),pick('Người nói',['A · Người giới thiệu','B · Khách','Lời dẫn ngoài hình','Không lời'],`speakers['${key}']=this.value;states[project][${i}]=false;draw()`,speakers[key])+field('Tài khoản mẫu',esc(account))+field('Ảnh tham chiếu',esc(titles[ref[project]??project]))+'<small>Chưa tạo prompt, chưa có lệnh gửi và tệp kết quả. Tạo lại, cắt, chụp và thay clip riêng từng cảnh cần phần xử lý video.</small>'+btn('Quay lại','closePop()'))}
+
+const clipMarks={},roleOf={}
+function cuts(i){
+ const end=dur[i]
+ return clipMarks[i]??=[0,Math.round(end*.25),Math.round(end*.65),end]
+}
+function editCuts(){
+ const t=cuts(project)
+ pop('Chỉnh điểm cắt · '+dur[project]+' giây',
+  '<p>Ba cảnh minh họa. Dời điểm cắt sẽ yêu cầu duyệt lại các cảnh liền kề.</p>'+
+  [1,2].map(j=>field('Kết thúc cảnh '+j+' (giây)', '<input id="mark'+j+'" type="number" min="1" max="'+(dur[project]-1)+'" step="1" value="'+t[j]+'">')).join('')+
+  '<small id="markError" role="alert"></small>'+row(btn('Đặt lại','resetCuts()'),btn('Áp dụng điểm cắt','saveCuts()','primary')))
+}
+function resetCuts(){const end=dur[project];$('mark1').value=Math.round(end*.25);$('mark2').value=Math.round(end*.65)}
+function saveCuts(){
+ const t=cuts(project),a=+$('mark1').value,b=+$('mark2').value
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<=a||b>=dur[project])return $('markError').textContent='Hai mốc phải là giây nguyên tăng dần trong video.'
+ if(t[1]!==a)states[project][0]=states[project][1]=false
+ if(t[2]!==b)states[project][1]=states[project][2]=false
+ clipMarks[project]=[0,a,b,dur[project]];closePop();draw()
+}
+function voiceInfo(i){
+ const p=roleOf[i]
+ return p?esc(p.name)+' · '+esc(p.voice)+(p.lock?' · Khóa giọng':''):'Giọng theo nguồn'
+}
+function demoBatch(){
+ try{
+ const ids=Array.from({length:58},(_,i)=>i),dest=[0,1,2,3]
+ const distributeDemo=existing=>distribute(ids,dest,hours,planDate,delay,quiet?[off,on]:null,existing)
+ const jobs=distributeDemo([]), counts=dest.map(c=>jobs.filter(d=>d.c===c).length)
+ pop('Thử 58 video trên 4 Page',
+ '<small>Dùng khung giờ đang chọn. Lô minh họa này được tính độc lập và không lưu vào danh sách đăng.</small>'+
+ table(['Page','Số bài','Bắt đầu','Kết thúc'],dest.map(c=>{
+ const a=jobs.filter(x=>x.c===c),stamp=x=>x.day+' · '+x.time
+ return ['Page '+(c+1),counts[c],stamp(a[0]),stamp(a.at(-1))]
+ }))+'<b>'+jobs.length+' bài · Lập lại cùng lô thêm '+distributeDemo(jobs).length+' bài</b>'+
+ '<details><summary>Xem toàn bộ '+jobs.length+' mốc đăng</summary>'+table(['Video','Page','Ngày','Giờ'],jobs.map(j=>['VD-'+(j.i+1),j.c+1,j.day,j.time]))+'</details>'+btn('Trở về','closePop()','primary'))
+ }catch(e){notice(e.message)}
+}
+function showCommentPicker(){
+ const p=lookup(linkId),i=[linkId,(linkId+6)%12,(linkId+2)%12][p.choice]
+ pop('Ảnh bình luận mẫu', '<p>Chọn một trong ba góc cắt minh họa của sản phẩm. Khi kết nối thật, các ảnh sẽ lấy từ bộ ảnh sản phẩm được phép sử dụng.</p>'+
+ '<div class="cols">'+[0,1,2].map(j=>'<button class="stack '+(p.img===j?'on':'')+'" onclick="chooseComment('+j+')"><div class="pic" style="aspect-ratio:1/1;overflow:hidden">'+photo(i,'photo',j)+'</div>Ảnh '+(j+1)+'</button>').join('')+'</div>'+btn('Quay lại','closePop()'))
+}
+function chooseComment(j){let p=lookup(linkId);if(p.img!==j){p.img=j;p.ok=false}closePop();draw()}
+
 draw()
 </script></html>
