@@ -1,0 +1,283 @@
+--- a/ung-dung/browser8.py
++++ b/ung-dung/browser8.py
+@@ -35,3 +35,3 @@
+  unique(root.get_by_role('button',name=rx(labels)),labels).click(timeout=5000);t.wait_for_timeout(650)
+-def identity(t,n,wanted=None):
++def identity(t,n,wanted=None,route=None):
+  if n=='TT':
+@@ -44,2 +44,6 @@
+   z=urlsplit(t.url);ids=urllib.parse.parse_qs(z.query).get('id',[])+[z.path.strip('/')]
++  if route:
++   import fb_scan22
++   if fb_scan22.page_id(t)==route['page'] and visible(t.get_by_role('heading',name=route['label'],exact=True)):return wanted
++   return ''
+   for k,v in fb.items():
+@@ -48,5 +52,5 @@
+  who=match()
+- if wanted and who and wanted!=who:
++ if wanted and (who or route) and wanted!=who:
+   import source7
+-  label=source7.DATA['pages'][wanted][0]
++  label=route['label'] if route else source7.DATA['pages'][wanted][0]
+   click(t,n,'Tài khoản|Account|Trang cá nhân của bạn|Your profile')
+@@ -124,3 +128,3 @@
+   import source7
+-  need(visible(t.locator('header,[role=banner],[role=main],main').get_by_text(source7.DATA['pages'][j['page']][0],exact=True)),'Không thấy tên trang trong trình đăng.')
++  need(visible(t.locator('header,[role=banner],[role=main],main').get_by_text(j.get('route22',{}).get('label') or source7.DATA['pages'][j['page']][0],exact=True)),'Không thấy tên trang trong trình đăng.')
+  else:need('@'+tt in guard(t,n) or visible(t.locator('a[href$="/@'+tt+'"]')),'Không còn đúng tài khoản đăng.')
+@@ -147,3 +151,19 @@
+  live8.guard()
+- try:port=mcp(n)
++ route=j.get('route22') if n=='FB' else None
++ assigned=None
++ if j.get('op')=='pages22':
++  import board7,pages22
++  with board7.db() as c:
++   account22=pages22.account(c,j['assigned'][1])
++   assigned=(account22['name'],account22['uid'])
++   need(list(assigned)==j['assigned'],'Hồ sơ đã thay đổi.')
++ elif route:
++  import board7,pages22
++  with board7.db() as c:
++   d=board7.records(c)[j['id']]
++   need(pages22.ensure(c,d)==route and d['c']==j['page'],'Sai Page hoặc hồ sơ đăng.')
++  assigned=(route['profile'],route['uid'])
++ try:
++  if assigned:port=__import__('gateway12').connect('FB',{'FB':assigned})
++  else:port=mcp(n)
+  except __import__('gateway12').Failure as exc:
+@@ -161,3 +181,8 @@
+    live8.guard()
+-   account=identity(t,n,j.get('page'))
++   if j.get('op')=='pages22':
++    from fb_scan22 import run
++    answer=run(t,j.get('inspect'))
++    ok=True
++    return answer
++   account=identity(t,n,j.get('page'),route) if route else identity(t,n,j.get('page'))
+    if j['op']=='probe':ok=True;return dict(note='Đã đọc đúng tài khoản · '+account)
+--- a/ung-dung/ops6.py
++++ b/ung-dung/ops6.py
+@@ -19,2 +19,5 @@
+   return health.handle(o)
++ if isinstance(op,str) and op.startswith('pages.'):
++  import pages22
++  return pages22.handle(o)
+  if isinstance(op,str) and op.startswith('campaign.'):
+--- a/ung-dung/desktop8.py
++++ b/ung-dung/desktop8.py
+@@ -109,2 +109,4 @@
+   jobs5.begin();service20.boot()
++  import pages22
++  threading.Thread(target=pages22.daily,daemon=True).start()
+   try:pg.wait_for_event('close',timeout=0)
+--- a/ung-dung/campaign9.py
++++ b/ung-dung/campaign9.py
+@@ -6,3 +6,3 @@
+ import hashlib,json,sqlite3,re,threading
+-import board7 as b
++import board7 as b, pages22
+ import source7 as src
+@@ -11,3 +11,3 @@
+ 
+-APP_VERSION='2.1.2'
++APP_VERSION='2.2.0'
+ HERE=Path(__file__).resolve().parent
+@@ -22,4 +22,4 @@
+         raise ValueError('Thiếu giao diện MinMin Affiliate 0.8.1.')
+-    before=before.replace(nav,nav+"[15,'Chiến dịch','date'],",1)
+-    before=before.replace('if(i===14){home8();','if(i===15){campaign9.open();window.scrollTo(0,0);return}if(i===14){home8();',1)
++    before=before.replace(nav,nav+"[15,'Chiến dịch','date'],[18,'Tài khoản & Page','page'],",1)
++    before=before.replace('if(i===14){home8();','if(i===18){pages22.open();window.scrollTo(0,0);return}if(i===15){campaign9.open();window.scrollTo(0,0);return}if(i===14){home8();',1)
+     before=before.replace('class="kbd">0.8.1</span>',f'class="kbd">{APP_VERSION}</span>')
+@@ -37,3 +37,4 @@
+     before=before.replace('<h2>Video sản phẩm 20 giây</h2>',"""<h2>Video sản phẩm 20 giây</h2><p id="choice20">'+esc(e.notice||(campaign9.seed?'Đang dùng mã đã chọn. Chưa gửi quay.':'Gợi ý từ kho theo thứ tự xếp hạng. Đã kiểm tra ảnh và lịch sử. Chưa gửi quay.'))+'</p>""",1)
+-    return before+'\n'+(HERE/'studio21.js').read_text('utf-8-sig')+'\n'+engine+'\n'+(HERE/'release12.js').read_text('utf-8-sig')+'\n'+(HERE/'flow11.js').read_text('utf-8-sig')+'\n'+(HERE/'campaign9.js').read_text('utf-8-sig')+'\n'+sep+after
++    before=before.replace('function probe8(n){task8(','''function probe8(n){if(n==='FB'){pages22.quick();return}task8(''',1)
++    return before+'\n'+(HERE/'pages22.js').read_text('utf-8-sig')+'\n'+(HERE/'studio21.js').read_text('utf-8-sig')+'\n'+engine+'\n'+(HERE/'release12.js').read_text('utf-8-sig')+'\n'+(HERE/'flow11.js').read_text('utf-8-sig')+'\n'+(HERE/'campaign9.js').read_text('utf-8-sig')+'\n'+sep+after
+ 
+@@ -70,5 +71,10 @@
+         channels=[]
++        selected=pages22.routes(c)
++        profiles.update({ch:'FB' for ch in selected})
+         for ch,net in profiles.items():
+-            pool=[x for x in data.values() if x['c']==ch and x['id'] not in book and not x['reason']]
+-            channels.append(dict(id=ch,name=src.DATA['pages'][ch][0],free=len(pool),
++            route=selected.get(ch,{})
++            source=route.get('source',ch)
++            pool=[x for x in data.values() if x['c']==source and x['id'] not in book and not x['reason']]
++            channels.append(dict(id=ch,name=route.get('label') or src.DATA['pages'][ch][0],free=len(pool),
++                                 profile=route.get('profile',''),selected=bool(route),invalid=route.get('valid') is False,source=source,
+                                  skus=len({x['sku'] for x in pool}),net=net))
+@@ -120,6 +126,19 @@
+             return '' if fp in reserved else fp
+-        plan=plan9.choose(req,b.now(),(material(x) for x in data.values() if not x['reason']),
++        selected=pages22.routes(c)
++        profiles.update({ch:'FB' for ch in selected})
++        mapping={}
++        for ch in req['channels']:
++            route=selected.get(ch)
++            need(not route or route['valid'],'Có Page cần quét lại. Vào Tài khoản & Page để kiểm tra.')
++            mapping.setdefault(route['source'] if route else ch,[]).append(ch)
++        def stock():
++            for x in data.values():
++                if x['reason']:continue
++                for ch in mapping.get(x['c'],[]):
++                    yield dict(material(x),c=ch)
++        plan=plan9.choose(req,b.now(),stock(),
+                           book,src.DATA['planned'],check,profiles)
+         for x in plan['rows']:
+-            draft=b.base(data[x['id']],x['slot'])
++            if x['c'] in selected:x['route22']=pages22.stamp(selected[x['c']])
++            draft=b.base(pages22.target(data[x['id']],x),x['slot'])
+             x.update(links=draft['links'],sub=draft['sub'])
+@@ -142,2 +161,4 @@
+         profiles=profile_map()
++        selected=pages22.routes(c)
++        profiles.update({ch:'FB' for ch in selected})
+         daily={(d['c'],d['sku'],d['slot'][:10]) for d in book.values() if d['status']!='hold'}
+@@ -155,3 +176,5 @@
+                 gaps.append(slot)
+-            x=b.check(k,row['sig'])
++            if row.get('route22'):pages22.ensure(c,row)
++            else:need(ch not in selected,'Page đã được gán tài khoản. Lập lại phương án để dùng đúng hồ sơ.')
++            x=pages22.target(b.check(k,row['sig']),row)
+             fp=digital(x)
+@@ -163,2 +186,3 @@
+             need(t not in stamps,'Nội dung đã có trong sổ.')
++            if row.get('route22'):d['route22']=row['route22']
+             d.update(b.readfields(row),campaign=ident)
+--- a/ung-dung/campaign9.js
++++ b/ung-dung/campaign9.js
+@@ -10,3 +10,3 @@
+   const C=k=>$('cp'+k)
+-  let stats,plan,root,busy=false,seq=0,page=0,focus='',prior=null
++  let resume=null,stats,plan,root,busy=false,seq=0,page=0,focus='',prior=null
+   const rules='Mỗi video dùng một lần. Một mã hàng tối đa một lần mỗi ngày trên cùng kênh. Có thể dịch giờ trong 59 phút để tránh trùng, không chuyển sang ngày khác.'
+@@ -62,2 +62,8 @@
+       self.product=''
++      if(resume){
++        const cfg=resume;resume=null;focus='';plan=null;prior=cfg;page=0;if(!prior.start)prior.start=stats.tomorrow
++        const chosen=stats.channels.filter(x=>x.selected&&!x.invalid).map(x=>x.id)
++        if(chosen.length){prior.channels=chosen;prior.count=chosen.length}
++        render();notice(chosen.length?'Đã chọn '+chosen.length+' Page. Kiểm tra ngày và giờ trước khi lập phương án.':'Chưa chọn Page đã quét. Kiểm tra kênh trong kho.');return
++      }
+       const record=sku?'':focus||stats.history[0]?.id
+@@ -72,3 +78,3 @@
+   function render(sku=''){
+-    const s=stats,c=prior||{title:sku?'Sản phẩm '+sku:'Thử nghiệm đầu tiên',channels:s.channels.filter(x=>sku?x.id==='SP':x.net==='FB'&&x.free).map(x=>x.id),start:s.tomorrow,per:1,days:1,times:['08:30'],q:sku,rate:0,fee:0}
++    const s=stats,c=prior||{title:sku?'Sản phẩm '+sku:'Thử nghiệm đầu tiên',channels:s.channels.filter(x=>sku?x.id==='SP':x.net==='FB'&&x.free&&!x.invalid&&(!s.channels.some(y=>y.selected)||x.selected)).map(x=>x.id),start:s.tomorrow,per:1,days:1,times:['08:30'],q:sku,rate:0,fee:0}
+     const a=s.api,network=x=>x==null?'Lỗi cấu hình':x?'Đã cấu hình '+x+' tài khoản':'Chưa cấu hình'
+@@ -80,4 +86,4 @@
+         <div class="labels9">${field('Times','Giờ Việt Nam',c.times.join(', '),'text','class="wide9"')+field('Q','Mã, tên hoặc chủ đề',c.q)+field('Rate','Hoa hồng từ (%)',c.rate,'number','min="0" max="100" step="any"')+field('Fee','Từ bao nhiêu ₫ / món',c.fee,'number','min="0"')}</div>
+-        <div class="line9"><strong>Kênh có trong kho</strong>${btn('fb','Facebook có ID')+btn('sp','Shopee Video')}<span class="sub9">Chỉ tính video qua kiểm tra sơ bộ và chưa có phiếu.</span></div>
+-        <div class="channels9">${s.channels.map(x=>`<label><input type="checkbox" data-ch value="${esc(x.id)}" ${c.channels.includes(x.id)?'checked':''}><span><b>${esc(x.name)}</b><span class="sub9">${x.id} · ${x.free} video · ${x.skus} mã ${x.net?'':'· thủ công'}</span></span></label>`).join('')}</div>
++        <div class="line9"><strong>Kênh có trong kho</strong>${btn('pages','Tài khoản & Page','run9')}${btn('fb','Kênh Facebook')+btn('sp','Shopee Video')}<span class="sub9">Chỉ tính video qua kiểm tra sơ bộ và chưa có phiếu.</span></div>
++        <div class="channels9">${s.channels.map(x=>`<label><input type="checkbox" data-ch ${x.invalid?'disabled':''} value="${esc(x.id)}" ${!x.invalid&&c.channels.includes(x.id)?'checked':''}><span style="min-width:0;overflow-wrap:anywhere"><b>${esc(x.name)}</b><span class="sub9">${x.source} · ${x.free} video · ${x.skus} mã </span><span class="sub9">${esc(x.profile?(x.invalid?'Cần quét lại · ':'GPM · ')+x.profile:x.net?'Khai báo sẵn · chưa quét':'Thủ công')}</span></span></label>`).join('')}</div>
+         <div class="sub9">${rules} Lọc hoa hồng sẽ loại món chưa rõ mức. Lệnh chỉ điền số kênh, số bài, số ngày.</div>
+@@ -159,2 +165,8 @@
+     }
++    if(k==='pages'||k==='FB'){
++      self.pending=config()
++      if(k==='FB')pages22.quick()
++      else go(18)
++      return
++    }
+     if(k==='shop'){go(10);return}
+@@ -163,3 +175,3 @@
+     if(k==='fb'||k==='sp'){
+-      for(const el of root.querySelectorAll('[data-ch]'))el.checked=k==='sp'?el.value==='SP':stats.channels.some(x=>x.id===el.value&&x.net==='FB')
++      for(const el of root.querySelectorAll('[data-ch]'))el.checked=!el.disabled&&(k==='sp'?el.value==='SP':stats.channels.some(x=>x.id===el.value&&x.net==='FB'&&(!stats.channels.some(y=>y.selected)||x.selected)))
+       C('Count').value=checked().length;target();C('Plan').innerHTML='';return
+@@ -179,3 +191,3 @@
+       }
+-      if(k==='portal'||k==='FB'||k==='TT'){
++      if(k==='portal'||k==='TT'){
+         const r=k==='portal'?await call('portal'):await live8('probe',{net:k})
+@@ -212,3 +224,6 @@
+   }
+-  const self={open,product:'',seed:null}
++  const self={open,product:'',seed:null,pending:null,fromPages(){
++    resume=self.pending||{title:'Chiến dịch Facebook',channels:[],start:'',per:1,days:1,times:['08:30'],q:'',rate:0,fee:0}
++    self.pending=null;go(15)
++  }}
+   return self
+--- a/ung-dung/board7.py
++++ b/ung-dung/board7.py
+@@ -92,4 +92,10 @@
+ def overview(c):
++ import pages22
+  out=refresh()
+- return dict(rows=[dict(src.visible(x),**src.content(x)) for x in out.values()],info=cache['info'],pages=src.DATA['pages'],book=records(c),reports={r[0]:list(r)[1:] for r in c.execute('select * from reports')},recent=[list(r) for r in c.execute('select * from events order by rowid desc limit 15')],at=now())
++ book=records(c)
++ rows=[dict(src.visible(x),**src.content(x)) for x in out.values()]
++ for x in rows:
++  d=book.get(x['id'])
++  if d and d.get('route22'):x.update(c=d['c'],page=d['route22']['label'],sub=d['sub'],links=d['links'])
++ return dict(rows=rows,info=cache['info'],pages=pages22.view(c,book),book=book,reports={r[0]:list(r)[1:] for r in c.execute('select * from reports')},recent=[list(r) for r in c.execute('select * from events order by rowid desc limit 15')],at=now())
+ def reserve(c,o):
+@@ -136,3 +142,3 @@
+  refresh(True)
+- x=check(k)
++ x=__import__('pages22').target(check(k),d)
+  if action=='board.post':
+@@ -196,3 +202,3 @@
+  intro=('FLOW 3  •  Giọng Adam đã có trong video. Đối chiếu quyền dùng nhạc, link và giỏ ở góc trái màn hình cho mã '+x['sku']+' trước khi đăng. Nếu khác vị trí, cần sửa lời.\n'+x['cta']+'\nSHA-256  '+x['_sum']+'\n\n') if x.get('flow') else ''
+- return intro+'\n\n'.join([status[d['status']]+' • '+d['slot'].replace('T',' ')+' • Giờ Việt Nam',src.DATA['pages'][d['c']][0]+' / '+d['sku'],d['caption'],d['tags'],('Bình luận dự kiến\n'+d['comment'].replace('[LINK]',d['links'][1])+'\n\nThẻ dự kiến, cần kiểm tra\n'+d['links'][0]) if d['c']!='SP' else 'Shopee Video • So đúng biến thể và thêm sản phẩm trong ứng dụng.', 'Link shop\n'+x['url'],'Link ưu đãi gốc, cần đối chiếu trước khi dùng\n'+x['aff'] if x['aff'] else 'Tạo link đúng tài khoản và kiểm tra SubID trước khi gửi.', 'SubID dự kiến\n'+' / '.join(d['sub']), 'Âm thanh • '+('VieNeu cho Facebook' if d.get('dub') else 'Bản gốc'),'Phiếu kiểm nguồn\n'+x['note'],d.get('note','')]).strip()
++ return intro+'\n\n'.join([status[d['status']]+' • '+d['slot'].replace('T',' ')+' • Giờ Việt Nam',(d.get('route22',{}).get('label') or src.DATA['pages'][d['c']][0])+' / '+d['sku'],d['caption'],d['tags'],('Bình luận dự kiến\n'+d['comment'].replace('[LINK]',d['links'][1])+'\n\nThẻ dự kiến, cần kiểm tra\n'+d['links'][0]) if d['c']!='SP' else 'Shopee Video • So đúng biến thể và thêm sản phẩm trong ứng dụng.', 'Link shop\n'+x['url'],'Link ưu đãi gốc, cần đối chiếu trước khi dùng\n'+x['aff'] if x['aff'] else 'Tạo link đúng tài khoản và kiểm tra SubID trước khi gửi.', 'SubID dự kiến\n'+' / '.join(d['sub']), 'Âm thanh • '+('VieNeu cho Facebook' if d.get('dub') else 'Bản gốc'),'Phiếu kiểm nguồn\n'+x['note'],d.get('note','')]).strip()
+ def export(c,o,mm):
+--- a/ung-dung/publish12.py
++++ b/ung-dung/publish12.py
+@@ -30,3 +30,3 @@
+  import browser8 as w,source7
+- label=source7.DATA['pages'][j['page']][0] if j['net']=='FB' else '@'+w.tt
++ label=(j.get('route22',{}).get('label') or source7.DATA['pages'][j['page']][0]) if j['net']=='FB' else '@'+w.tt
+  for link in root.locator('a[href]').all():
+@@ -38,3 +38,3 @@
+   if j['net']=='FB':
+-   ident=w.fb[j['page']]
++   ident=j.get('route22',{}).get('page') or w.fb[j['page']]
+    if (z.path.strip('/')==ident or (z.path=='/profile.php' and parse_qs(z.query).get('id')==[ident])) and norm(link.inner_text() or link.get_attribute('aria-label') or '')==norm(label):return True
+--- a/ung-dung/live8.py
++++ b/ung-dung/live8.py
+@@ -24,3 +24,3 @@
+   jobs=stamp(c);book=b.records(c)
+-  rows=[dict(id=d['id'],c=d['c'],name=src.DATA['pages'][d['c']][0],item=d['name'],slot=d['slot'],status=d['status'],rev=d['rev'],url=d['url']) for d in book.values() if d['status']!='hold']
++  rows=[dict(id=d['id'],c=d['c'],name=d.get('route22',{}).get('label') or src.DATA['pages'][d['c']][0],item=d['name'],slot=d['slot'],status=d['status'],rev=d['rev'],url=d['url']) for d in book.values() if d['status']!='hold']
+  return dict(rows=sorted(rows,key=lambda x:x['slot']),jobs=jobs,now=b.now(),muse=muse8.tracking())
+@@ -34,4 +34,9 @@
+  x=b.check(j['id'],d['sig']);path=b.moviefile(x,d)
++ if d.get('route22'):
++  import pages22
++  need(j['net']=='FB','Phiếu Page này chỉ dành cho Facebook.')
++  j['route22']=pages22.ensure(c,d)
++  x=pages22.target(x,d)
+  need(d['fingerprint']==b.digest(path) and d['slot']==j['slot'] and x['url']==d['url'] and x['c']==d['c'],'Tệp đã đổi, sai link hoặc lịch đã thay đổi.')
+- need(d['c'] in ['F01','F02','F03','F04','F05','F06'],'Chưa có ID đủ để tự đăng kênh này. Shopee Video vẫn bàn giao trên điện thoại.')
++ need(d.get('route22') or d['c'] in ['F01','F02','F03','F04','F05','F06'],'Chưa có ID đủ để tự đăng kênh này. Shopee Video vẫn bàn giao trên điện thoại.')
+  need(not re.search(r'https?://',d['caption']+d['tags']),'Không đặt URL trong caption.')
+--- a/ung-dung/gateway12.py
++++ b/ung-dung/gateway12.py
+@@ -42,2 +42,13 @@
+  return obj
++def tool_failed(r,stage):
++ msg=json.dumps(r,ensure_ascii=False)[:10000].lower()
++ if stage=='list':
++  raise Failure('list-error',stage,'GPM chưa trả danh sách hồ sơ. Kiểm tra quyền MCP trong GPM Login.')
++ if re.search(r'profile[ _-]?in[ _-]?use|already (?:opened|running)|đang (?:được )?sử dụng|profile is busy',msg):
++  raise Failure('busy',stage,'GPM báo hồ sơ đang được dùng. Đợi người đang dùng kết thúc phiên trước khi quét lại. MinMin không đóng hồ sơ.')
++ if re.search(r'timeout|timed out|stuck at starting',msg):
++  raise Failure('start-timeout',stage,'GPM chưa mở xong hồ sơ. Kiểm tra trạng thái trong GPM Login trước khi thử lại.')
++ if re.search(r'elevation|access denied|permission denied',msg):
++  raise Failure('denied',stage,'GPM thiếu quyền để mở hồ sơ. Kiểm tra cảnh báo của Windows và GPM.')
++ raise Failure('start-error',stage,'GPM chưa cho mở hồ sơ. Kiểm tra xem hồ sơ đang dùng hoặc bị kẹt khi mở. Chưa xác minh tài khoản.')
+ class Session:
+@@ -89,3 +100,3 @@
+   r=self.send(stage,'tools/call',{'name':name,'arguments':params},timeout=8 if stage=='list' else 35)
+-  need(not r.get('isError'),'GPM từ chối thao tác. Kiểm tra hồ sơ trước khi tiếp tục.')
++  if r.get('isError'):tool_failed(r,stage)
+   obj=r.get('structuredContent')
+@@ -95,2 +106,3 @@
+    obj=decode(blocks[0])
++  if isinstance(obj,dict) and obj.get('success') is False:tool_failed(obj,stage)
+   return unwrap(obj)

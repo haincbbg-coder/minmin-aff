@@ -1,4 +1,10 @@
-# MinMin Aff · Windows 0.9
+# MinMin Aff · Windows 2.2.0
+
+**[Tài khoản & Page](ung-dung/PAGES22.md)** · [Giao diện](ung-dung/pages22.js) · [Đọc Page quản lý](ung-dung/fb_scan22.py) · [Hồ sơ và phiếu](ung-dung/pages22.py) · [Kiểm thử](ung-dung/check_pages22.py)
+
+Bản cập nhật cho Windows đã có MinMin 2.1.2. Quét từng hồ sơ Facebook được chọn trong GPM, xem dấu hiệu quyền và gắn sản phẩm, chọn Page theo ID và nguồn video, rồi chuyển tới Chiến dịch. Bộ cài, mã hồ sơ thật, danh mục và dữ liệu tài khoản ở máy dự án. Đã kiểm thử ngoại tuyến. Trạng thái từng Page cần đối chiếu bằng phiên Facebook thực.
+
+## Chiến dịch Windows 0.9
 
 **[Hướng dẫn dùng Chiến dịch](ung-dung/CHIEN-DICH.md)** · [Bộ lập lịch](ung-dung/plan9.py) · [Kiểm thử](ung-dung/test_plan9.py)
 
